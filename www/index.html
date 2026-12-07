@@ -1374,9 +1374,57 @@
     } catch (e) {}
   }, true);
 
-  function fixImagesAndNavAndHeader() {
+  function renderBannersIfEmpty() {
     try {
-      // 1. Ensure header & balance are visible
+      var host = document.querySelector(".hero-slides, #heroSlides, .banner-slider, .banners");
+      if (!host) return;
+      var hasImg = host.querySelector("img");
+      if (!hasImg || !hasImg.getAttribute("src")) {
+        var files = ["assets/banner-1.png", "assets/banner-2.png"];
+        host.innerHTML = "";
+        files.forEach(function (src, i) {
+          var slide = document.createElement("div");
+          slide.className = "hero-slide";
+          slide.style.display = i === 0 ? "block" : "none";
+          var img = document.createElement("img");
+          img.className = "hero-banner-image";
+          img.src = src;
+          img.alt = "FC Top Up banner " + (i + 1);
+          img.style.width = "100%";
+          img.style.display = "block";
+          img.addEventListener("error", function () {
+            if (!img.dataset.retried) {
+              img.dataset.retried = "1";
+              img.src = "./" + src;
+            }
+          });
+          slide.appendChild(img);
+          host.appendChild(slide);
+        });
+        var idx = 0;
+        if (!window.__fcBannerTimer) {
+          window.__fcBannerTimer = setInterval(function () {
+            var slides = host.querySelectorAll(".hero-slide");
+            if (slides.length > 1) {
+              slides[idx].style.display = "none";
+              idx = (idx + 1) % slides.length;
+              slides[idx].style.display = "block";
+            }
+          }, 3500);
+        }
+      }
+      host.style.display = "block";
+      host.style.visibility = "visible";
+      host.style.opacity = "1";
+    } catch (e) {}
+  }
+
+  function fixAllUI() {
+    try {
+      // Clear auth-loading lock so login & nav items are not hidden by CSS
+      document.documentElement.classList.remove("auth-loading");
+      if (document.body) document.body.classList.remove("auth-loading");
+
       var hdr = document.querySelector("header.site-header, header");
       if (hdr) {
         hdr.style.removeProperty("display");
@@ -1384,20 +1432,28 @@
         hdr.style.visibility = "visible";
         hdr.style.opacity = "1";
       }
+
+      var loginBtn = document.getElementById("loginButton");
+      var loggedBox = document.getElementById("loggedUser");
+      var isLoggedIn = loggedBox && !loggedBox.hidden && loggedBox.style.display !== "none";
+      if (loginBtn && !isLoggedIn) {
+        loginBtn.hidden = false;
+        loginBtn.style.display = "inline-flex";
+        loginBtn.style.visibility = "visible";
+        loginBtn.style.opacity = "1";
+      }
+
       var bal = document.getElementById("headerBalance");
       if (bal && (!bal.textContent || !bal.textContent.trim())) {
         bal.textContent = "৳ 0";
       }
 
-      // 2. Fix broken/relative image paths in WebView
+      renderBannersIfEmpty();
+
       var imgs = document.querySelectorAll("img");
       imgs.forEach(function (img) {
         try {
           var rawSrc = (img.getAttribute("src") || "").trim();
-          if (!rawSrc && img.id !== "headerAvatar" && img.id !== "dropdownAvatar") {
-            var dataSrc = img.getAttribute("data-src") || img.getAttribute("src");
-            if (dataSrc) img.setAttribute("src", dataSrc);
-          }
           if (rawSrc.startsWith("/assets/")) {
             img.setAttribute("src", "." + rawSrc);
           }
@@ -1420,7 +1476,6 @@
         } catch (e) {}
       });
 
-      // 3. Ensure bottom navigation items are not stuck hidden
       var nav = document.getElementById("bottomNav");
       if (nav) {
         nav.style.display = "flex";
@@ -1432,15 +1487,18 @@
           var isMember = a.classList.contains("member-nav-item") || a.id === "addMoneyNav";
           if (!isMember) {
             a.hidden = false;
-            a.style.display = "";
+            a.style.display = "flex";
+            a.style.visibility = "visible";
+            a.style.opacity = "1";
             visibleCount++;
           }
         });
-        // If no items are visible at all, show all links so navigation is usable
         if (visibleCount === 0) {
           links.forEach(function (a) {
             a.hidden = false;
-            a.style.display = "";
+            a.style.display = "flex";
+            a.style.visibility = "visible";
+            a.style.opacity = "1";
           });
         }
       }
@@ -1448,14 +1506,14 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", fixImagesAndNavAndHeader);
+    document.addEventListener("DOMContentLoaded", fixAllUI);
   } else {
-    fixImagesAndNavAndHeader();
+    fixAllUI();
   }
-  window.addEventListener("load", fixImagesAndNavAndHeader);
-  setTimeout(fixImagesAndNavAndHeader, 200);
-  setTimeout(fixImagesAndNavAndHeader, 800);
-  setTimeout(fixImagesAndNavAndHeader, 1800);
+  window.addEventListener("load", fixAllUI);
+  setTimeout(fixAllUI, 150);
+  setTimeout(fixAllUI, 600);
+  setTimeout(fixAllUI, 1500);
 })();
 </script>
 <!-- FC_ALL_UI_RESCUE_END -->
