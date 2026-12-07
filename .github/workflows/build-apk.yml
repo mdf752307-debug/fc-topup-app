@@ -19,23 +19,8 @@ jobs:
         run: |
           npm install
           npx cap add android
-          python3 - << 'PY'
-p = "android/app/src/main/AndroidManifest.xml"
-with open(p, "r", encoding="utf-8") as f:
-    s = f.read()
-flt = '''      <intent-filter android:autoVerify="false">
-        <action android:name="android.intent.action.VIEW" />
-        <category android:name="android.intent.category.DEFAULT" />
-        <category android:name="android.intent.category.BROWSABLE" />
-        <data android:scheme="com.fctopup.app" />
-      </intent-filter>
-'''
-if 'android:scheme="com.fctopup.app"' not in s and "</activity>" in s:
-    s = s.replace("</activity>", flt + "    </activity>", 1)
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(s)
-PY
-        npx cap sync android
+          python3 -c 'p="android/app/src/main/AndroidManifest.xml"; s=open(p,encoding="utf-8").read(); flt="      <intent-filter android:autoVerify=\"false\">\n        <action android:name=\"android.intent.action.VIEW\" />\n        <category android:name=\"android.intent.category.DEFAULT\" />\n        <category android:name=\"android.intent.category.BROWSABLE\" />\n        <data android:scheme=\"com.fctopup.app\" />\n      </intent-filter>\n"; open(p,"w",encoding="utf-8").write(s.replace("</activity>",flt+"    </activity>",1)) if "android:scheme=\"com.fctopup.app\"" not in s and "</activity>" in s else None'
+          npx cap sync android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
