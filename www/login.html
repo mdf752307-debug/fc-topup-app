@@ -1697,41 +1697,104 @@ if (isCapacitorApp() && window.Capacitor && window.Capacitor.Plugins && window.C
 
 </script>
 
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase.js"></script>
 <script>
 (function() {
-  function parseParamsFromUrl(rawUrl) {
+  const REDIRECT_URL = 'com.fctopup.app://auth/callback';
+
+  function getClient() {
+    if (typeof window.getFcSupabase === 'function') {
+      const c = window.getFcSupabase();
+      if (c) return c;
+    }
+    if (window.supabase && typeof window.supabase.auth !== 'undefined') {
+      return window.supabase;
+    }
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      const c = window.supabase.createClient(
+        'https://hyedmuhjmlzllkjnvbty.supabase.co',
+        window.__SUPABASE_ANON_KEY__ || ''
+      );
+      window.supabase = c;
+      window.sb = c;
+      return c;
+    }
+    return null;
+  }
+
+  async function startGoogleLogin(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const client = getClient();
+    if (!client || !client.auth) {
+      alert('Supabase client is not ready. Please restart the app.');
+      return;
+    }
     try {
-      const u = new URL(rawUrl);
+      const isCapacitor = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+      const options = {
+        redirectTo: isCapacitor ? REDIRECT_URL : (window.location.origin + '/index.html')
+      };
+      if (isCapacitor) {
+        options.skipBrowserRedirect = true;
+      }
+      const { data, error } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: options
+      });
+      if (error) {
+        alert('Google login failed: ' + error.message);
+        return;
+      }
+      if (data && data.url) {
+        const browserPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
+        if (isCapacitor && browserPlugin && typeof browserPlugin.open === 'function') {
+          await browserPlugin.open({ url: data.url });
+        } else {
+          window.location.href = data.url;
+        }
+      }
+    } catch (err) {
+      alert('Login error: ' + (err && err.message ? err.message : String(err)));
+    }
+  }
+
+  function parseCallbackParams(rawUrl) {
+    try {
+      const normalized = rawUrl.replace('com.fctopup.app://', 'https://fctopup.local/');
+      const u = new URL(normalized);
       const q = new URLSearchParams(u.search);
-      const hashStr = u.hash && u.hash.startsWith('#') ? u.hash.slice(1) : '';
-      const h = new URLSearchParams(hashStr);
-      const getVal = (k) => q.get(k) || h.get(k);
+      const h = new URLSearchParams(u.hash && u.hash.startsWith('#') ? u.hash.slice(1) : '');
+      const pick = (k) => q.get(k) || h.get(k);
       return {
-        code: getVal('code'),
-        access_token: getVal('access_token'),
-        refresh_token: getVal('refresh_token'),
-        error_description: getVal('error_description') || getVal('error')
+        code: pick('code'),
+        access_token: pick('access_token'),
+        refresh_token: pick('refresh_token'),
+        error: pick('error_description') || pick('error')
       };
     } catch (_) {
       return {};
     }
   }
 
-  async function handleCapacitorCallback(rawUrl) {
+  async function handleAppUrl(rawUrl) {
     if (!rawUrl || !rawUrl.includes('com.fctopup.app')) return;
-    const params = parseParamsFromUrl(rawUrl);
-    if (params.error_description) {
-      alert('Login error: ' + params.error_description);
+    const params = parseCallbackParams(rawUrl);
+    if (params.error) {
+      alert('Auth error: ' + params.error);
       return;
     }
-    const client = window.supabase || window.sb;
+    const client = getClient();
     if (!client || !client.auth) return;
 
     try {
       if (params.code && typeof client.auth.exchangeCodeForSession === 'function') {
         const { error } = await client.auth.exchangeCodeForSession(params.code);
         if (error) {
-          alert('Session exchange failed: ' + error.message);
+          alert('Session error: ' + error.message);
           return;
         }
       } else if (params.access_token && typeof client.auth.setSession === 'function') {
@@ -1740,7 +1803,7 @@ if (isCapacitorApp() && window.Capacitor && window.Capacitor.Plugins && window.C
           refresh_token: params.refresh_token || ''
         });
         if (error) {
-          alert('Set session failed: ' + error.message);
+          alert('Token error: ' + error.message);
           return;
         }
       }
@@ -1749,25 +1812,44 @@ if (isCapacitorApp() && window.Capacitor && window.Capacitor.Plugins && window.C
         window.location.replace('./index.html');
       }
     } catch (err) {
-      alert('Callback error: ' + (err && err.message ? err.message : String(err)));
+      alert('Callback failed: ' + (err && err.message ? err.message : String(err)));
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-    if (capApp && typeof capApp.addListener === 'function') {
-      capApp.addListener('appUrlOpen', (event) => {
-        if (event && event.url) {
-          handleCapacitorCallback(event.url);
+  function bindGoogleButtons() {
+    const candidates = Array.from(document.querySelectorAll('button, a, div, span'));
+    candidates.forEach((el) => {
+      const txt = (el.innerText || el.textContent || '').trim().toLowerCase();
+      const idOrCls = ((el.id || '') + ' ' + (el.className || '')).toLowerCase();
+      if (txt.includes('continue with google') || txt.includes('google') && txt.includes('sign') || idOrCls.includes('google-login') || idOrCls.includes('google_btn')) {
+        if (!el.dataset.fcGoogleBound) {
+          el.dataset.fcGoogleBound = '1';
+          el.style.cursor = 'pointer';
+          el.addEventListener('click', startGoogleLogin, true);
         }
+      }
+    });
+  }
+
+  function setupListeners() {
+    bindGoogleButtons();
+    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (capApp && typeof capApp.addListener === 'function' && !window.__fcAppUrlBound) {
+      window.__fcAppUrlBound = true;
+      capApp.addListener('appUrlOpen', (ev) => {
+        if (ev && ev.url) handleAppUrl(ev.url);
       });
       if (typeof capApp.getLaunchUrl === 'function') {
         capApp.getLaunchUrl().then((res) => {
-          if (res && res.url) handleCapacitorCallback(res.url);
+          if (res && res.url) handleAppUrl(res.url);
         }).catch(() => {});
       }
     }
-  });
+  }
+
+  document.addEventListener('DOMContentLoaded', setupListeners);
+  window.addEventListener('load', setupListeners);
+  setInterval(bindGoogleButtons, 1000);
 })();
 </script>
 
