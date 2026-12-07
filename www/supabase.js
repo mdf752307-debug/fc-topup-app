@@ -1,6 +1,6 @@
 (function() {
-  const SUPABASE_URL = 'https://hyedmuhjmlzllkjnvbty.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable__bUyI3zJcbhcM__TipyHPw_bMw8DTmX';
+  const SUPABASE_URL = 'https://wwdblwkdjyfmugvykail.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_Rn3PmnAe_F3xbBmCqLjAeQ_QC41_S5a';
   window.__SUPABASE_ANON_KEY__ = SUPABASE_ANON_KEY;
 
   function ensureClient() {
