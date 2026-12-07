@@ -1581,14 +1581,14 @@
     const info = extractAuthData(rawUrl);
     if (info.error) {
       alert('Google Auth Error: ' + info.error);
-      window.__fcHandlingUrl = null;
+      
       return;
     }
 
     const client = getSB();
     if (!client || !client.auth) {
       alert('Supabase client ready নয়।');
-      window.__fcHandlingUrl = null;
+      
       return;
     }
 
@@ -1597,7 +1597,7 @@
         const { error } = await client.auth.exchangeCodeForSession(info.code);
         if (error) {
           alert('Code Exchange Error: ' + error.message);
-          window.__fcHandlingUrl = null;
+          
           return;
         }
       } else if (info.access_token && typeof client.auth.setSession === 'function') {
@@ -1607,7 +1607,7 @@
         });
         if (error) {
           alert('Session Set Error: ' + error.message);
-          window.__fcHandlingUrl = null;
+          
           return;
         }
       }
@@ -1627,7 +1627,7 @@
     } catch (err) {
       alert('Callback Exception: ' + (err && err.message ? err.message : String(err)));
     } finally {
-      setTimeout(() => { window.__fcHandlingUrl = null; }, 1500);
+      setTimeout(() => {  }, 1500);
     }
   }
 
@@ -1716,6 +1716,65 @@
   window.addEventListener('load', bindEverything);
   setInterval(bindEverything, 800);
 })();
+
+  window.completeOAuthFromUrl = async function(rawUrl) {
+    try {
+      if (!rawUrl || typeof rawUrl !== 'string') return;
+      if (window.__fcLastHandledUrl === rawUrl && window.__fcLastHandledAt && (Date.now() - window.__fcLastHandledAt) < 4000) {
+        return;
+      }
+      window.__fcLastHandledUrl = rawUrl;
+      window.__fcLastHandledAt = Date.now();
+
+      const u = new URL(rawUrl);
+      const q = u.searchParams;
+      const h = new URLSearchParams((u.hash || '').replace(/^#/, ''));
+
+      const errMsg = q.get('error_description') || q.get('error') || h.get('error_description') || h.get('error');
+      if (errMsg) {
+        alert('Google Auth Error: ' + decodeURIComponent(errMsg));
+        return;
+      }
+
+      const code = q.get('code') || h.get('code');
+      const access_token = h.get('access_token') || q.get('access_token');
+      const refresh_token = h.get('refresh_token') || q.get('refresh_token') || '';
+
+      const client = (typeof getSB === 'function' && getSB()) || (typeof getClient === 'function' && getClient()) || window.supabaseClient || window.sb;
+      if (!client || !client.auth) {
+        alert('Supabase auth client পাওয়া যায়নি।');
+        return;
+      }
+
+      if (code && typeof client.auth.exchangeCodeForSession === 'function') {
+        const { error } = await client.auth.exchangeCodeForSession(code);
+        if (error) {
+          alert('Code Exchange Error: ' + error.message);
+          return;
+        }
+      } else if (access_token && typeof client.auth.setSession === 'function') {
+        const { error } = await client.auth.setSession({ access_token, refresh_token });
+        if (error) {
+          alert('Set Session Error: ' + error.message);
+          return;
+        }
+      }
+
+      const { data } = await client.auth.getSession();
+      if (data && data.session) {
+        const browserPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
+        if (browserPlugin && typeof browserPlugin.close === 'function') {
+          try { await browserPlugin.close(); } catch (_) {}
+        }
+        window.location.replace('./index.html');
+      } else {
+        alert('Callback URL এসেছে কিন্তু সেশন তৈরি হয়নি: ' + rawUrl);
+      }
+    } catch (e) {
+      alert('OAuth Callback Exception: ' + (e && e.message ? e.message : String(e)));
+    }
+  };
+
 </script>
 
 </body>
