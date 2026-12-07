@@ -682,7 +682,7 @@
   </main>
 
   <script type="module">
-    import { supabase } from './supabase.js';
+    import { supabase, getAuthRedirectUrl, isCapacitorApp } from './supabase.js';
 
     const googleLoginBtn = document.getElementById('googleLoginBtn');
     const loginMessage = document.getElementById('loginMessage');
@@ -783,12 +783,17 @@
 
         try {
 
-          const { error } = await supabase.auth.signInWithOAuth({
+          const redirectTo = getAuthRedirectUrl();
+          const { data, error } = await supabase.auth.signInWithOAuth({
             provider: 'google',
             options: {
-              redirectTo: (window.location.href.split('#')[0].split('?')[0] || (window.location.origin + '/login.html'))
+              redirectTo,
+              skipBrowserRedirect: isCapacitorApp()
             }
           });
+          if (!error && isCapacitorApp() && data && data.url) {
+            window.open(data.url, "_system");
+          }
 
           if (error) {
             console.error('Google Login error:', error);
@@ -1665,6 +1670,31 @@
   setTimeout(renderTxList, 250);
   setTimeout(renderTxList, 800);
 })();
+
+if (isCapacitorApp() && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+  window.Capacitor.Plugins.App.addListener('appUrlOpen', async ({ url }) => {
+    try {
+      if (!url) return;
+      const parsed = new URL(url);
+      const code = parsed.searchParams.get('code');
+      if (code) {
+        await supabase.auth.exchangeCodeForSession(code);
+        window.location.replace('index.html');
+        return;
+      }
+      const hashParams = new URLSearchParams(parsed.hash.replace(/^#/, ''));
+      const access_token = hashParams.get('access_token');
+      const refresh_token = hashParams.get('refresh_token');
+      if (access_token && refresh_token) {
+        await supabase.auth.setSession({ access_token, refresh_token });
+        window.location.replace('index.html');
+      }
+    } catch (err) {
+      console.error('App URL auth callback error:', err);
+    }
+  });
+}
+
 </script>
 </body>
 </html>
