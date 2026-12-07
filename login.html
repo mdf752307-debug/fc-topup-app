@@ -2121,5 +2121,36 @@ window.fcDirectGoogleLogin = async function(ev) {
 })();
 </script>
 
+
+<script src="https://unpkg.com/@capacitor-community/google-auth@latest/dist/plugin.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      googleAuthPlugin.GoogleAuth.initialize({
+        clientId: 'YOUR_ANDROID_CLIENT_ID_HERE', // আপনার Google Cloud Console ক্লায়েন্ট আইডি বসান
+        scopes: ['profile', 'email'],
+        grantOfflineAccess: true,
+      });
+    } catch (e) {
+      console.error("Google Auth Init Error:", e);
+    }
+  });
+
+  async function handleInAppGoogleLogin() {
+    try {
+      const result = await googleAuthPlugin.GoogleAuth.signIn();
+      console.log("User Info:", result);
+      if (result && result.authentication && result.authentication.accessToken) {
+        // এখানে Supabase এ টোকেন দিয়ে সাইন ইন লজিক বসবে
+        alert("Google Login Successful! Email: " + result.email);
+        // উইন্ডো রিডাইরেক্ট বা সেশন সেটআপ
+      }
+    } catch (err) {
+      console.error("Google Auth Sign In Error:", err);
+      alert("Google Login Failed.");
+    }
+  }
+</script>
+
 </body>
 </html>
