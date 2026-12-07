@@ -1928,5 +1928,198 @@ window.fcDirectGoogleLogin = async function(ev) {
 })();
 </script>
 
+
+<script>
+(function() {
+  const SUPABASE_URL = 'https://hyedmuhjmlzllkjnvbty.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable__bUyI3zJcbhcM__TipyHPw_bMw8DTmX';
+  const REDIRECT_URI = 'com.fctopup.app://auth/callback';
+
+  function getSB() {
+    if (typeof window.getFcSupabase === 'function') {
+      const c = window.getFcSupabase();
+      if (c && c.auth) return c;
+    }
+    if (window.sb && window.sb.auth) return window.sb;
+    if (window.supabase && window.supabase.auth) return window.supabase;
+    if (window.supabase && typeof window.supabase.createClient === 'function' && SUPABASE_KEY) {
+      const c = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: {
+          flowType: 'pkce',
+          detectSessionInUrl: true,
+          persistSession: true,
+          autoRefreshToken: true
+        }
+      });
+      window.supabase = c;
+      window.sb = c;
+      return c;
+    }
+    return null;
+  }
+
+  function extractAuthData(rawUrl) {
+    try {
+      const cleaned = String(rawUrl).replace(/^com\.fctopup\.app:\/\//i, 'https://fctopup.local/');
+      const parsed = new URL(cleaned);
+      const q = new URLSearchParams(parsed.search || '');
+      const h = new URLSearchParams((parsed.hash || '').replace(/^#/, ''));
+      const getVal = (k) => q.get(k) || h.get(k);
+      return {
+        code: getVal('code'),
+        access_token: getVal('access_token'),
+        refresh_token: getVal('refresh_token'),
+        error: getVal('error_description') || getVal('error')
+      };
+    } catch (_) {
+      return {};
+    }
+  }
+
+  async function completeOAuthFromUrl(rawUrl) {
+    if (!rawUrl || !String(rawUrl).includes('com.fctopup.app')) return;
+    if (window.__fcHandlingUrl === rawUrl) return;
+    window.__fcHandlingUrl = rawUrl;
+
+    const info = extractAuthData(rawUrl);
+    if (info.error) {
+      alert('Google Auth Error: ' + info.error);
+      window.__fcHandlingUrl = null;
+      return;
+    }
+
+    const client = getSB();
+    if (!client || !client.auth) {
+      alert('Supabase client ready নয়।');
+      window.__fcHandlingUrl = null;
+      return;
+    }
+
+    try {
+      if (info.code && typeof client.auth.exchangeCodeForSession === 'function') {
+        const { error } = await client.auth.exchangeCodeForSession(info.code);
+        if (error) {
+          alert('Code Exchange Error: ' + error.message);
+          window.__fcHandlingUrl = null;
+          return;
+        }
+      } else if (info.access_token && typeof client.auth.setSession === 'function') {
+        const { error } = await client.auth.setSession({
+          access_token: info.access_token,
+          refresh_token: info.refresh_token || ''
+        });
+        if (error) {
+          alert('Session Set Error: ' + error.message);
+          window.__fcHandlingUrl = null;
+          return;
+        }
+      }
+
+      const { data } = await client.auth.getSession();
+      if (data && data.session) {
+        const browserPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
+        if (browserPlugin && typeof browserPlugin.close === 'function') {
+          try { await browserPlugin.close(); } catch (_) {}
+        }
+        if (!window.location.pathname.endsWith('index.html')) {
+          window.location.replace('./index.html');
+        }
+      } else {
+        alert('লগইন সেশন পাওয়া যায়নি। Supabase Redirect URLs এ com.fctopup.app://auth/callback যোগ আছে কি না চেক করুন।');
+      }
+    } catch (err) {
+      alert('Callback Exception: ' + (err && err.message ? err.message : String(err)));
+    } finally {
+      setTimeout(() => { window.__fcHandlingUrl = null; }, 1500);
+    }
+  }
+
+  window.fcDirectGoogleLogin = async function(ev) {
+    if (ev) {
+      if (typeof ev.preventDefault === 'function') ev.preventDefault();
+      if (typeof ev.stopPropagation === 'function') ev.stopPropagation();
+    }
+    const client = getSB();
+    if (!client || !client.auth) {
+      alert('Supabase client লোড হয়নি।');
+      return;
+    }
+    try {
+      const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+      const options = {
+        redirectTo: isNative ? REDIRECT_URI : (window.location.origin + '/index.html')
+      };
+      if (isNative) options.skipBrowserRedirect = true;
+
+      const { data, error } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: options
+      });
+      if (error) {
+        alert('OAuth Error: ' + error.message);
+        return;
+      }
+      if (data && data.url) {
+        const browserPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
+        if (isNative && browserPlugin && typeof browserPlugin.open === 'function') {
+          await browserPlugin.open({ url: data.url });
+        } else {
+          window.location.assign(data.url);
+        }
+      } else {
+        alert('OAuth URL তৈরি হয়নি।');
+      }
+    } catch (err) {
+      alert('Login Click Error: ' + (err && err.message ? err.message : String(err)));
+    }
+  };
+
+  function bindEverything() {
+    const els = Array.from(document.querySelectorAll('button, a, div, span, p, label'));
+    for (const el of els) {
+      const txt = (el.innerText || el.textContent || '').trim().toLowerCase();
+      if (txt.includes('continue with google')) {
+        const btn = el.closest('button, a, [role="button"]') || el;
+        btn.style.pointerEvents = 'auto';
+        btn.style.cursor = 'pointer';
+        btn.setAttribute('onclick', 'window.fcDirectGoogleLogin(event)');
+        if (!btn.dataset.fcBoundV2) {
+          btn.dataset.fcBoundV2 = '1';
+          btn.addEventListener('click', window.fcDirectGoogleLogin, true);
+        }
+      }
+    }
+
+    const appPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (appPlugin && typeof appPlugin.addListener === 'function' && !window.__fcAppListenerV2) {
+      window.__fcAppListenerV2 = true;
+      appPlugin.addListener('appUrlOpen', (event) => {
+        if (event && event.url) completeOAuthFromUrl(event.url);
+      });
+      appPlugin.addListener('appStateChange', async (state) => {
+        if (state && state.isActive) {
+          const client = getSB();
+          if (client && client.auth && typeof client.auth.getSession === 'function') {
+            const { data } = await client.auth.getSession();
+            if (data && data.session && window.location.pathname.includes('login.html')) {
+              window.location.replace('./index.html');
+            }
+          }
+        }
+      });
+      if (typeof appPlugin.getLaunchUrl === 'function') {
+        appPlugin.getLaunchUrl().then((res) => {
+          if (res && res.url) completeOAuthFromUrl(res.url);
+        }).catch(() => {});
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', bindEverything);
+  window.addEventListener('load', bindEverything);
+  setInterval(bindEverything, 800);
+})();
+</script>
+
 </body>
 </html>
