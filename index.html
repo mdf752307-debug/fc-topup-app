@@ -1483,22 +1483,29 @@
         nav.style.opacity = "1";
         var links = nav.querySelectorAll("a");
         var visibleCount = 0;
+        function styleNavItem(el) {
+          el.hidden = false;
+          el.style.setProperty("display", "flex", "important");
+          el.style.setProperty("flex-direction", "column", "important");
+          el.style.setProperty("align-items", "center", "important");
+          el.style.setProperty("justify-content", "center", "important");
+          el.style.setProperty("flex", "1 1 0", "important");
+          el.style.setProperty("min-width", "0", "important");
+          el.style.setProperty("text-align", "center", "important");
+          el.style.setProperty("gap", "3px", "important");
+          el.style.setProperty("visibility", "visible", "important");
+          el.style.setProperty("opacity", "1", "important");
+        }
         links.forEach(function (a) {
           var isMember = a.classList.contains("member-nav-item") || a.id === "addMoneyNav";
           if (!isMember) {
-            a.hidden = false;
-            a.style.display = "flex";
-            a.style.visibility = "visible";
-            a.style.opacity = "1";
+            styleNavItem(a);
             visibleCount++;
           }
         });
         if (visibleCount === 0) {
           links.forEach(function (a) {
-            a.hidden = false;
-            a.style.display = "flex";
-            a.style.visibility = "visible";
-            a.style.opacity = "1";
+            styleNavItem(a);
           });
         }
       }
