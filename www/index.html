@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="bn" class="auth-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>FC Top Up | Free Fire Top Up</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="pageRefreshCover" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="#home">
+    <img src="assets/prime-top-up-logo.png" alt="FC Top Up" class="prime-logo">
+  </a>
+
+  <div class="auth-actions">
+    <!-- FC TOP UP — REFERENCE MATCH HEADER LOGIN -->
+    <a class="login" href="login.html" id="loginButton">Login</a>
+
+    <div class="logged-user" id="loggedUser" hidden>
+      <button class="balance-box" id="balanceButton" type="button" aria-label="Wallet Balance">
+        <span class="balance-icon">৳</span>
+        <span class="balance-info">
+          <small>Balance</small>
+          <b id="headerBalance">৳ 0</b>
+        </span>
+      </button>
+
+      <button class="profile-box" id="profileButton" type="button" aria-label="Profile">
+        <img id="headerAvatar" src="" alt="Profile" hidden>
+        <span class="profile-fallback" id="profileFallback">♙</span>
+      </button>
+
+      <div class="profile-dropdown" id="profileDropdown" hidden>
+
+  <div class="profile-user">
+    <div class="profile-avatar-wrap">
+      <img id="dropdownAvatar" src="" alt="Profile" hidden>
+      <span class="profile-avatar-fallback" id="dropdownAvatarFallback">G</span>
+    </div>
+
+    <div class="profile-user-info">
+      <strong id="profileName">User</strong>
+      <small id="profileEmail"></small>
+    </div>
+  </div>
+
+  <div class="profile-logout-area">
+    <button class="dropdown-logout" id="logoutButton" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 4H6.8A2.8 2.8 0 0 0 4 6.8v10.4A2.8 2.8 0 0 0 6.8 20H10"/>
+        <path d="M14 8l4 4-4 4"/>
+        <path d="M18 12H9"/>
+      </svg>
+      <span>Logout</span>
+    </button>
+  </div>
+
+  <div class="dropdown-divider"></div>
+
+  <nav class="profile-menu-list" aria-label="Profile Menu">
+
+    <a href="my-account.html" class="dropdown-item" data-profile-action="account">
+      <span class="dropdown-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"/>
+          <path d="M5.5 9.5V21h13V9.5"/>
+          <path d="M9.5 21v-7h5v7"/>
+        </svg>
+      </span>
+      <span>My Account</span>
+    </a>
+
+    <a href="my-orders.html" class="dropdown-item" data-profile-action="orders">
+      <span class="dropdown-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 3.5h12v17l-6-3.8-6 3.8z"/>
+        </svg>
+      </span>
+      <span>My Orders</span>
+    </a>
+
+    <a href="my-codes.html" class="dropdown-item" data-profile-action="codes">
+      <span class="dropdown-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="4" width="6" height="6"/>
+          <rect x="14" y="4" width="6" height="6"/>
+          <rect x="4" y="14" width="6" height="6"/>
+          <rect x="14" y="14" width="6" height="6"/>
+        </svg>
+      </span>
+      <span>My Codes</span>
+    </a>
+
+    <a href="#home" class="dropdown-item" data-profile-action="transaction">
+      <span class="dropdown-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+          <circle cx="7" cy="6" r="1"/>
+          <circle cx="7" cy="12" r="1"/>
+          <circle cx="7" cy="18" r="1"/>
+        </svg>
+      </span>
+      <span>My Transaction</span>
+    </a>
+
+    <a href="add-money.html" class="dropdown-item" data-profile-action="money">
+      <span class="dropdown-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h14a2 2 0 0 1 2 2v10H6a2 2 0 0 1-2-2z"/>
+          <path d="M4 7V5h13"/>
+          <path d="M20 12h-5a2 2 0 0 0 0 4h5"/>
+          <path d="M9 3v4"/>
+          <path d="M7 5h4"/>
+        </svg>
+      </span>
+      <span>Add Money</span>
+    </a>
+
+    <a href="#home" class="dropdown-item" data-profile-action="ad-to-earn">
+      <span class="dropdown-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5 15 6v12L4 14.5z"/>
+          <path d="M15 9h2.5A2.5 2.5 0 0 1 20 11.5v1A2.5 2.5 0 0 1 17.5 15H15"/>
+          <path d="M6.5 15.2 8 20"/>
+          <path d="M19 7.5 21 6"/>
+          <path d="M19.5 17 21 18"/>
+        </svg>
+      </span>
+      <span>Ad to Earn</span>
+    </a>
+
+    <a href="#contact" class="dropdown-item" data-profile-action="contact">
+      <span class="dropdown-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 10v6"/>
+          <circle cx="12" cy="7" r=".8" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span>Contact Us</span>
+    </a>
+
+  </nav>
+
+  <div class="profile-support-area">
+    <a href="https://t.me/advancetopup"
+       target="_blank"
+       rel="noopener"
+       class="dropdown-support">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 4 3.5 10.8c-.9.35-.86 1.18.15 1.48l4.45 1.32 1.67 5.2c.21.65.11.91.79.91.53 0 .76-.24 1.04-.52l2.14-2.08 4.45 3.29c.82.45 1.41.22 1.62-.76L21.9 5.1C22.2 3.9 21.68 3.5 21 4Z"/>
+      </svg>
+      <span>Support</span>
+    </a>
+  </div>
+
+</div>
+      </div>
+    </div>
+</header>
+
+<main id="home">
+
+  <section class="notice wrap">
+  <div class="notice-label">
+    <span class="notice-dot"></span>
+    <b>NOTICE</b>
+  </div>
+
+  <div class="notice-marquee">
+    <span>FC Top Up এ ২৪ ঘন্টাই টপআপ চালু থাকে....!!!</span>
+  </div>
+
+  <button aria-label="Close notice">×</button>
+</section>
+
+  <section class="hero-slides wrap" aria-label="Promotional banners">
+    <div class="hero-track" id="heroTrack"></div>
+    <div class="hero-dots" id="heroDots" aria-label="Banner controls"></div>
+  </section>
+
+  
+<div class="theme-toggle-wrap wrap">
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode">
+    <span class="theme-icon sun">☀</span>
+    <span class="theme-toggle-text">White Mode</span>
+    <span class="theme-icon moon">☾</span>
+  </button>
+</div>
+<section class="quick wrap">
+    <a href="https://www.youtube.com/@Advance-top-up" target="_blank" rel="noopener">
+      <i class="q-youtube" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <rect x="5" y="12" width="54" height="40" rx="14" fill="url(#ytg)"/>
+          <path d="M27 23.5L45 32 27 40.5V23.5Z" fill="white"/>
+          <defs><linearGradient id="ytg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4b55"/><stop offset="1" stop-color="#e60018"/></linearGradient></defs>
+        </svg>
+      </i>
+      <b>YouTube</b><small>Tutorial</small>
+    </a>
+
+    <a href="https://t.me/advancetopup" target="_blank" rel="noopener">
+      <i class="q-telegram" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="27" fill="url(#tgg)"/>
+          <path d="M18 31.2L45 21.4c1.3-.5 2.4.3 1.9 1.8l-4.8 22c-.4 1.6-1.3 2-2.6 1.2l-7.4-5.5-3.6 3.5c-.4.4-.8.7-1.6.7l.5-7.6 13.8-12.5c.6-.5-.1-.8-.9-.3L23 34.9l-7.3-2.3c-1.6-.5-1.6-1.6 2.3-1.4Z" fill="white"/>
+          <defs><linearGradient id="tgg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#087fc2"/></linearGradient></defs>
+        </svg>
+      </i>
+      <b>Telegram</b><small>Join Channel</small>
+    </a>
+
+    <a href="#" onclick="alert('Google Play link আপনার অ্যাপ প্রকাশ হলে এখানে বসানো হবে।'); return false;">
+      <i class="q-offer" aria-hidden="true">
+  <img src="assets/play-store-logo-transparent.png" alt="Google Play" class="play-store-logo">
+</i>
+      <b>Download App</b><small>Google Play</small>
+    </a>
+
+    <a href="tel:01759342641">
+      <i class="q-support" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="helpGreen2" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#31E875"/>
+              <stop offset="1" stop-color="#079947"/>
+            </linearGradient>
+            <filter id="helpShadow2">
+              <feDropShadow dx="0" dy="3" stdDeviation="2.5"
+                            flood-color="#063D20" flood-opacity=".22"/>
+            </filter>
+          </defs>
+
+          <circle cx="32" cy="32" r="27" fill="url(#helpGreen2)" filter="url(#helpShadow2)"/>
+
+          <circle cx="32" cy="32" r="19" fill="white"/>
+
+          <path d="M32 18
+                   C24 18 18 24 18 32
+                   C18 35 19 38 21 40
+                   L19 46
+                   L25 43
+                   C27 44 29 45 32 45
+                   C40 45 46 39 46 32
+                   C46 24 40 18 32 18Z"
+                fill="#11B957"/>
+
+          <path d="M27.8 28.2
+                   C27.8 25.8 29.5 24.2 32 24.2
+                   C34.8 24.2 36.5 26 36.5 28.3
+                   C36.5 30.2 35.5 31.4 33.8 32.5
+                   C32.5 33.3 32 34.2 32 35.4"
+                fill="none"
+                stroke="white"
+                stroke-width="3"
+                stroke-linecap="round"/>
+
+          <circle cx="32" cy="39.5" r="1.9" fill="white"/>
+
+          <circle cx="49" cy="14" r="9" fill="#086D38"/>
+          <path d="M45 14h8M49 10v8"
+                stroke="white"
+                stroke-width="2.2"
+                stroke-linecap="round"/>
+        </svg>
+      </i>
+      <b>Support</b><small>24/7 Help</small>
+    </a>
+  </section>
+
+  <section id="offers" class="section wrap">
+    <div class="section-head"><div><h2><span>★</span> Special Offer</h2><p>Grab our latest offers and rewards</p></div><a href="#offers">View All →</a></div>
+    <div class="offer-grid">
+      <a class="offer offer-one" href="#ff" aria-label="Premium User">
+        <div class="offer-art"><img src="assets/premium-user.png" alt="Premium User" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+        <strong>Premium User</strong>
+      </a>
+      <a class="offer offer-two" href="https://t.me/advancetopup" target="_blank" rel="noopener" aria-label="Friday Offer">
+        <div class="offer-art"><img src="assets/friday-offer.jpg" alt="Friday Offer" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+        <strong>Friday Offer</strong>
+      </a>
+    </div>
+  </section>
+
+<section id="ff" class="section wrap">
+  <div class="section-head">
+    <div>
+      <h2><span>◈</span> Free Fire</h2>
+      <p>Choose your favorite top up service</p>
+    </div>
+    <a href="#products">View All →</a>
+  </div>
+
+  <div id="products" class="products">
+
+    <article class="product category-card" data-category="FF UID Top Up BD">
+      <div class="p-art green"><img src="assets/ff-uid-top-up-bd.jpg" alt="FF UID Top Up BD" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+      <h3>FF UID Top Up BD</h3>
+    </article>
+
+    <article class="product category-card" data-category="Weekly & Monthly Offer">
+      <div class="p-art blue"><img src="assets/weekly-monthly.jpg" alt="Weekly & Monthly" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+      <h3>Weekly &amp; Monthly</h3>
+    </article>
+
+    <article class="product category-card" data-category="Level Up Pass">
+      <div class="p-art purple"><img src="assets/level-up-pass.jpg" alt="Level Up Pass" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+      <h3>Level Up Pass</h3>
+    </article>
+
+    <article class="product category-card" data-category="Weekly Lite BD">
+      <div class="p-art gold"><img src="assets/weekly-lite-bd.jpg" alt="Weekly Lite BD" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+      <h3>Weekly Lite BD</h3>
+    </article>
+
+    <article class="product category-card" data-category="FF UID Indonesia">
+      <div class="p-art cyan"><img src="assets/ff-uid-indonesia.jpg" alt="FF UID Indonesia" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+      <h3>FF UID Indonesia</h3>
+    </article>
+
+  </div>
+</section>
+
+  <section class="app-banner wrap">
+    <div class="phone"><div class="phone-screen"><b>ADVANCE</b><strong>TOP UP</strong><span>◆</span></div></div>
+    <div class="app-text"><h2>Download Our Mobile App</h2><p>Faster <b>|</b> Easier <b>|</b> Better Experience</p><a href="https://play.google.com/store/apps/details?id=com.krinc.ucghor&pcampaignid=web_share" target="_blank" rel="noopener" class="play"><span>▶</span><small>GET IT ON</small><b>Google Play</b></a></div>
+    <a class="download" href="https://play.google.com/store/apps/details?id=com.krinc.ucghor&pcampaignid=web_share" target="_blank" rel="noopener">Download Now →</a>
+  </section>
+
+  <section id="contact" class="footer-info wrap">
+    <div class="about-card">
+      <div class="about-brand"><img src="assets/prime-top-up-logo.png" alt="FC Top Up" class="footer-prime-logo"><div><b>FC Top Up</b><small>Games TopUp</small></div></div>
+      <p>Fast, Safe &amp; Reliable Game Top-Up</p>
+      <div class="social"><a href="https://www.youtube.com/@Advance-top-up" target="_blank" rel="noopener">▶ YouTube</a><a href="https://wa.me/8801759342641" target="_blank" rel="noopener">◉ WhatsApp</a></div>
+    </div>
+    <div class="warning-card">
+      <h3>⚠ গুরুত্বপূর্ণ সতর্কতা</h3>
+      <p>মা-বাবা বা ফ্যামিলির কারো ফোন থেকে না বলে টাকা পাঠিয়ে টপ-আপ করলে তার অ্যাকাউন্ট স্থায়ীভাবে ব্লক করে দেওয়া হবে এবং তার বিরুদ্ধে আইনগত ব্যবস্থা নেওয়া হবে। যেকোনো প্রয়োজনে আমাদের WhatsApp-এ যোগাযোগ করবেন।</p>
+      <a href="https://wa.me/8801759342641" target="_blank" rel="noopener">WhatsApp: 01759342641</a>
+    </div>
+    <div class="contact-card">
+      <h3>Contact Us</h3>
+      <a class="help-line whatsapp-help" href="https://wa.me/8801759342641" target="_blank" rel="noopener">
+        <span class="help-icon whatsapp-icon">
+          <img src="assets/whatsapp-icon.png" alt="WhatsApp">
+        </span>
+        <span class="help-copy">
+          <b>Whatsapp HelpLine <img class="verified-badge" src="assets/verified-badge.png" alt="Verified"></b>
+          <small>সকাল ৮টা থেকে রাত ১২টা</small>
+        </span>
+      </a>
+
+      <a class="help-line telegram-help" href="https://t.me/advancetopup" target="_blank" rel="noopener">
+        <span class="help-icon telegram-icon">
+          <img src="assets/telegram-icon.svg" alt="Telegram">
+        </span>
+        <span class="help-copy">
+          <b>Telegram HelpLine <img class="verified-badge" src="assets/verified-badge.png" alt="Verified"></b>
+          <small>সকাল ৮টা থেকে রাত ১২টা</small>
+        </span>
+      </a>
+    </div>
+  </section>
+</main>
+<!-- CATEGORY_ORDER_VIEW_V1 -->
+<section id="categoryOrderView" class="order-page-modal" hidden aria-live="polite">
+  <div class="order-page-sheet">
+    <div class="order-topbar">
+      <button type="button" id="closeOrderViewBtn" class="order-back-btn">← ফিরে যান</button>
+      <span id="orderViewTitleLabel" class="order-topbar-title">Weekly/Monthly Offer</span>
+    </div>
+    <div class="order-hero-card">
+      <img id="orderHeroImg" src="assets/weekly-monthly.jpg" alt="Weekly/Monthly Offer" class="order-hero-img">
+      <div class="order-hero-meta">
+        <h2 id="orderHeroTitle">Weekly/Monthly Offer</h2>
+        <span class="order-badge">⚡ ২ সেকেন্ডে টপআপ</span>
+      </div>
+    </div>
+    <div class="order-step-card">
+      <div class="order-step-head"><span class="order-step-num">1</span><h3>Select Recharge</h3></div>
+      <div id="rechargePackageGrid" class="order-pkg-grid"></div>
+    </div>
+    <div class="order-step-card">
+      <div class="order-step-head"><span class="order-step-num">2</span><h3>Account Info</h3></div>
+      <label class="order-input-label" for="gameUidInput">এখানে গেমের আইডি কোড দিন</label>
+      <input type="text" id="gameUidInput" class="order-uid-input" placeholder="এখানে গেমের আইডি কোড দিন" inputmode="numeric">
+      <button type="button" id="checkUidNameBtn" class="order-primary-btn">আপনার গেম আইডির নাম চেক করুন</button>
+      <p id="uidCheckStatus" class="order-status-note"></p>
+    </div>
+    <div class="order-step-card">
+      <div class="order-step-head"><span class="order-step-num">3</span><h3>Select one option</h3></div>
+      <div class="order-pay-grid">
+        <button type="button" class="order-pay-card is-selected" data-pay="wallet">
+          <span class="order-pay-check">✓</span>
+          <img src="assets/prime-top-up-logo.png" alt="Wallet Pay" class="order-pay-img order-pay-img-contain">
+          <span class="order-pay-footer">Wallet Pay</span>
+        </button>
+        <button type="button" class="order-pay-card" data-pay="instant">
+          <div class="order-pay-logos"><img src="assets/fc-bkash-premium.png" alt="bKash" class="order-pay-logo-item"><img src="assets/fc-nagad-premium.png" alt="Nagad" class="order-pay-logo-item"><img src="assets/fc-rocket-premium.png" alt="Rocket" class="order-pay-logo-item"><img src="assets/fc-upay-premium.png" alt="Upay" class="order-pay-logo-item"></div><span class="order-pay-ribbon">INSTANT PAY</span>
+          <span class="order-pay-footer">Instant Pay</span>
+        </button>
+      </div>
+      <p class="order-balance-line">ⓘ আপনার অ্যাকাউন্ট ব্যালেন্স <b id="orderWalletBalance">৳ 0.00</b></p>
+      <p class="order-balance-line">ⓘ প্রোডাক্ট কিনতে আপনার প্রয়োজন <b id="orderRequiredAmount">৳ 0</b></p>
+      <button type="button" id="orderBuyNowBtn" class="order-primary-btn order-buy-btn">Buy Now</button>
+      <p id="orderActionMsg" class="order-status-note"></p>
+    </div>
+    <div class="order-step-card order-rules-card">
+      <h3>Rules & Conditions</h3>
+      <ul class="order-rules-list">
+        <li>◉ শুধুমাত্র Bangladesh সার্ভারে ID Code দিয়ে টপআপ হবে</li>
+        <li>◉ Player ID ভুল দিলে Diamond বা Offer না পেলে কর্তৃপক্ষ দায়ী নয়</li>
+        <li>◉ Order কমপ্লিট হওয়ার পরেও আইডিতে না গেলে চেক করার জন্য সঠিক তথ্য দিতে হবে</li>
+        <li>◉ Order Cancel হলে কেন Cancel হয়েছে তা Order History-তে দেখে পুনরায় সঠিক তথ্য দিয়ে অর্ডার করবেন</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- /CATEGORY_ORDER_VIEW_V1 -->
+
+<footer class="site-footer">
+  <div class="policies"><a href="#">About Us</a><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a><a href="#">Refund &amp; Return Policy</a><a href="#">Delete Account Policy</a></div>
+  <p>All Rights Reserved © 2026 FC Top Up</p>
+  <p>[ ᴅᴇᴠᴇʟᴏᴘᴇᴅ ʙʏ <span class="developer-name">ᴀʜᴍᴇᴅ ꜰᴀʜᴀᴅ & ᴍʀ ʀᴏʙɪɴ</span> ]</p>
+</footer>
+
+<nav class="bottom-nav" id="bottomNav">
+  <a class="active" href="#home">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+    Home
+  </a>
+  <a class="guest-nav-item" href="https://www.youtube.com/@Advance-top-up" target="_blank" rel="noopener">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>
+    Tutorial
+  </a>
+  <a class="member-nav-item" href="my-orders.html" data-member-nav="orders" hidden>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-3.8-6 3.8z"/></svg></span>
+    My Orders
+  </a>
+  <a href="add-money.html" class="add-money-nav" id="addMoneyNav" data-profile-action="money" hidden>
+    <span class="add-money-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+    </span>
+    Add Money
+  </a>
+  <a class="guest-nav-item" href="#ff">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>
+    TopUp
+  </a>
+  <a class="member-nav-item" href="my-codes.html" data-member-nav="codes" hidden>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.25" width="20" height="15.5" rx="4.2"/><path d="M6.5 8.75h9M6.5 13h5"/><circle cx="16.5" cy="13" r="0.8" fill="currentColor" stroke="none"/></svg></span>
+    My Codes
+  </a>
+  <a class="guest-nav-item" href="#contact">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4l-3 3-3-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8M8 13h5"/></svg></span>
+    Contact Us
+  </a>
+  <a class="member-nav-item" href="my-account.html" data-member-nav="account" hidden>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+    My Account
+  </a>
+</nav>
+
+<a class="float-help" href="https://t.me/advancetopup" target="_blank" rel="noopener" aria-label="Telegram Support"><svg viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4l-3 3-3-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
+  <path d="M8 10h8M8 13h5"/>
+</svg></a>
+
+<div class="modal" id="buyModal" aria-hidden="true">
+  <div class="modal-box">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="modalTitle">100 Diamond</h2>
+    <div class="modal-price" id="modalPrice">৳ 95</div>
+<div id="packageList"></div>    
+    <div id="playerResult" class="player-result" aria-live="polite"></div>
+  </div>
+</div>
+<script type="module" src="script.js"></script>
+<!-- BLUR_NAV_TRANSITION_V1 -->
+<!-- BLUR_NAV_TRANSITION_V1 -->
+<script>(function(){const el=document.createElement("div");el.className="page-blur-transition";el.setAttribute("aria-hidden","true");el.innerHTML="<div class=\"page-blur-spinner\"></div>";function mount(){if(document.body&&!document.querySelector(".page-blur-transition"))document.body.appendChild(el);}function show(){mount();el.classList.add("is-active");}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}window.addEventListener("pageshow",function(){el.classList.remove("is-active");});window.addEventListener("beforeunload",function(){show();});document.addEventListener("click",function(e){const a=e.target.closest("a[href]");if(!a)return;const h=(a.getAttribute("href")||"").trim();if(!h||h.startsWith("#")||h.startsWith("javascript:")||a.target==="_blank")return;show();},true);})();</script>
+<!-- /BLUR_NAV_TRANSITION_V1 -->
+<script type="module">
+  document.addEventListener("click", function (e) {
+    const target = e.target.closest("a, button, li, div, span");
+    if (!target) return;
+    const text = (target.textContent || "").trim().replace(/\s+/g, " ");
+    if (/^my\s*transactions?$/i.test(text)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href = "my-transactions.html";
+    }
+  }, true);
+
+  document.querySelectorAll("a, button, li, div").forEach((el) => {
+    const ownText = (el.textContent || "").trim().replace(/\s+/g, " ");
+    if (/^my\s*transactions?$/i.test(ownText)) {
+      if (el.tagName === "A") {
+        el.setAttribute("href", "my-transactions.html");
+      }
+      el.style.cursor = "pointer";
+    }
+  });
+</script>
+
+
+<script type="module">
+  function saveInstantOrderDraft(patch) {
+    let cur = {};
+    try { cur = JSON.parse(localStorage.getItem("fc_instant_order_draft") || "{}"); } catch (_) {}
+    const next = Object.assign({}, cur, patch, { updatedAt: Date.now() });
+    localStorage.setItem("fc_instant_order_draft", JSON.stringify(next));
+  }
+
+  function extractPackageAndUid() {
+    const uidInput = document.querySelector('input[name*="uid" i], input[id*="uid" i], input[placeholder*="uid" i], input[placeholder*="player" i], input[type="tel"], input[type="number"]');
+    const uidVal = uidInput ? String(uidInput.value || "").trim() : "";
+
+    const activePkg = document.querySelector('.active, .selected, [aria-checked="true"], [data-selected="true"], [class*="active"], [class*="selected"]');
+    let pkgName = "";
+    let pkgPrice = "";
+
+    if (activePkg) {
+      const txt = (activePkg.innerText || "").trim();
+      const priceMatch = txt.match(/(?:৳|BDT|Tk)?\s*(\d+(?:\.\d{1,2})?)/i);
+      if (priceMatch) pkgPrice = priceMatch[1];
+      const lines = txt.split("\n").map((s) => s.trim()).filter(Boolean);
+      pkgName = lines.find((l) => !/^(৳|BDT|\d+(?:\.\d+)?)$/i.test(l)) || lines[0] || "";
+    }
+
+    if (!pkgPrice) {
+      const amtEl = document.querySelector("[data-amount], [data-price], #totalPrice, #amount, .total-price, .price");
+      if (amtEl) {
+        const raw = amtEl.getAttribute("data-amount") || amtEl.getAttribute("data-price") || amtEl.textContent || "";
+        const m = String(raw).match(/(\d+(?:\.\d{1,2})?)/);
+        if (m) pkgPrice = m[1];
+      }
+    }
+
+    if (!pkgName) {
+      const pkgEl = document.querySelector("[data-package], #packageName, .package-name");
+      if (pkgEl) pkgName = (pkgEl.getAttribute("data-package") || pkgEl.textContent || "").trim();
+    }
+
+    if (uidVal || pkgName || pkgPrice) {
+      saveInstantOrderDraft({
+        player_id: uidVal || undefined,
+        package_name: pkgName || undefined,
+        amount: pkgPrice ? parseFloat(pkgPrice) : undefined
+      });
+    }
+  }
+
+  document.addEventListener("input", extractPackageAndUid, true);
+  document.addEventListener("change", extractPackageAndUid, true);
+  document.addEventListener("click", function (e) {
+    extractPackageAndUid();
+    const btn = e.target.closest("button, a, div");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim().toLowerCase();
+    if (t.includes("instant") || t.includes("buy now") || t.includes("buy")) {
+      extractPackageAndUid();
+    }
+  }, true);
+</script>
+<script src="fc-auth-orders.js"></script>
+
+
+
+
+
+
+
+<script id="fcPermanentTxEngine">
+(function () {
+  var BACKUP_PREFIX = "fc_permanent_tx_v1__";
+  function getSb() {
+    return window.supabaseClient || window.supabase || window._supabase || null;
+  }
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim()
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim()
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function userKeys(u) {
+    if (!u) return ["default_user"];
+    var list = [];
+    if (u.id) list.push(encodeURIComponent(String(u.id).trim().toLowerCase()));
+    if (u.email && u.email !== u.id) list.push(encodeURIComponent(String(u.email).trim().toLowerCase()));
+    return list.length ? list : ["default_user"];
+  }
+  function isMine(tx, u) {
+    if (!tx || typeof tx !== "object") return false;
+    if (!u) return true;
+    var uid = String(u.id || "").trim().toLowerCase();
+    var em = String(u.email || "").trim().toLowerCase();
+    var tUid = String(tx.user_id || tx.uid || "").trim().toLowerCase();
+    var tOwn = String(tx.owner_key || tx.owner || "").trim().toLowerCase();
+    var tEm = String(tx.user_email || tx.email || "").trim().toLowerCase();
+    if (!tUid && !tOwn && !tEm) return true;
+    return Boolean((uid && (tUid === uid || tOwn === uid)) || (em && (tEm === em || tOwn === em)));
+  }
+  function readStoredTx(u) {
+    var map = new Map();
+    var keys = userKeys(u);
+    var storageNames = [];
+    keys.forEach(function (k) {
+      storageNames.push("fc_tx_v2__" + k);
+      storageNames.push(BACKUP_PREFIX + k);
+    });
+    storageNames.push(BACKUP_PREFIX + "default_user");
+    storageNames.forEach(function (sk) {
+      try {
+        var arr = JSON.parse(localStorage.getItem(sk) || "[]");
+        if (Array.isArray(arr)) {
+          arr.forEach(function (item) {
+            if (!item || !isMine(item, u)) return;
+            var uniq = String(item.id || item.tx_id || item.trx_id || item.created_at || "");
+            if (!uniq) uniq = "tx_" + Math.random();
+            if (!map.has(uniq)) map.set(uniq, item);
+          });
+        }
+      } catch (_) {}
+    });
+    return Array.from(map.values());
+  }
+  function writeStoredTx(u, items) {
+    var keys = userKeys(u);
+    var map = new Map();
+    (Array.isArray(items) ? items : []).forEach(function (item) {
+      if (!item || !isMine(item, u)) return;
+      var uniq = String(item.id || item.tx_id || item.trx_id || item.created_at || "");
+      if (!uniq) uniq = "tx_" + Math.random();
+      if (!map.has(uniq)) map.set(uniq, item);
+    });
+    var clean = Array.from(map.values());
+    keys.forEach(function (k) {
+      try {
+        localStorage.setItem("fc_tx_v2__" + k, JSON.stringify(clean));
+        localStorage.setItem(BACKUP_PREFIX + k, JSON.stringify(clean));
+      } catch (_) {}
+    });
+    try { localStorage.setItem(BACKUP_PREFIX + "default_user", JSON.stringify(clean)); } catch (_) {}
+  }
+  function detectSystem(scope) {
+    var root = scope || document;
+    var q = new URLSearchParams(window.location.search || "");
+    var qSys = String(q.get("method") || q.get("gateway") || q.get("system") || q.get("provider") || "").trim();
+    if (qSys) return qSys;
+    var activeEl = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (activeEl) {
+      var m = activeEl.getAttribute("data-method") || activeEl.getAttribute("data-gateway") || activeEl.value || activeEl.innerText || "";
+      m = String(m).trim().split("\n")[0].trim();
+      if (m) return m;
+    }
+    var txt = String((root.body && root.body.innerText) || root.innerText || "");
+    var match = txt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়|CellFin|Tap|SureCash)\b/i);
+    return match ? match[0] : "bKash / Mobile Banking";
+  }
+  function getQueryAmount() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var a = parseFloat(q.get("amount") || "0");
+      return isNaN(a) ? 0 : a;
+    } catch (_) { return 0; }
+  }
+  function extractTxFromPage(scope) {
+    var u = getActiveUser();
+    var root = scope || document;
+    var inputs = Array.from(root.querySelectorAll("input, select, textarea"));
+    var txId = "";
+    var amount = getQueryAmount();
+    var sys = detectSystem(root);
+    inputs.forEach(function (el) {
+      var val = String(el.value || "").trim();
+      if (!val) return;
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "") + " " + (el.getAttribute("aria-label") || "")).toLowerCase();
+      if (el.tagName === "SELECT" || /method|gateway|payment|system|provider|bkash|nagad|rocket|upay/i.test(meta)) {
+        sys = val;
+      } else if (/trx|tx|transaction|id|ref|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        if (!txId) txId = val;
+      } else if (el.type === "number" || /amount|tk|৳|bdt|price|money|deposit/i.test(meta)) {
+        var n = parseFloat(val.replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) amount = n;
+      }
+    });
+    if (!txId) return null;
+    return {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "default_user",
+      owner_key: u ? u.id : "default_user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amount || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+  }
+  async function saveTxPermanent(tx) {
+    if (!tx || !tx.id) return;
+    var u = getActiveUser();
+    if (u) {
+      tx.user_id = u.id;
+      tx.owner_key = u.id;
+      tx.user_email = u.email;
+    }
+    var existing = readStoredTx(u);
+    existing.unshift(tx);
+    writeStoredTx(u, existing);
+    var sb = getSb();
+    if (sb && typeof sb.from === "function" && u && u.id && u.id !== "default_user") {
+      try {
+        await sb.from("transactions").upsert({
+          id: tx.id,
+          user_id: u.id,
+          method: tx.method || "Add Money",
+          system: tx.system || "bKash / Mobile Banking",
+          amount: tx.amount || 0,
+          status: tx.status || "pending",
+          created_at: tx.created_at
+        }, { onConflict: "id" });
+      } catch (_) {}
+    }
+  }
+  function bindCaptureListeners() {
+    if (document.body && document.body.dataset.fcPermBound === "1") return;
+    if (document.body) document.body.dataset.fcPermBound = "1";
+    document.addEventListener("submit", function (e) {
+      var tx = extractTxFromPage(e.target);
+      if (tx) saveTxPermanent(tx);
+    }, true);
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+      if (!btn) return;
+      var lbl = (btn.innerText || btn.value || "").toLowerCase();
+      if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(lbl)) {
+        var tx = extractTxFromPage(btn.closest("form, .modal, .card, .box, main") || document);
+        if (tx) saveTxPermanent(tx);
+      }
+    }, true);
+  }
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function formatDateSafe(val) {
+    if (!val) return "";
+    var d = new Date(val);
+    if (isNaN(d.getTime())) return String(val);
+    return d.toLocaleString();
+  }
+  function statusBadgeHtml(statusRaw) {
+    var st = String(statusRaw || "pending").toLowerCase();
+    var done = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (done) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;box-shadow:0 1px 4px rgba(21,128,61,.12);white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;box-shadow:0 1px 4px rgba(180,83,9,.12);white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function renderCardsNow() {
+    var area = document.getElementById("fcTxMainArea");
+    if (!area) return;
+    var u = getActiveUser();
+    var list = readStoredTx(u);
+    if (!list.length) {
+      area.innerHTML = "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:34px 20px;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.06);\"><div style=\"font-size:17px;font-weight:700;color:#0f172a;margin-bottom:6px;\">No data found</div><div style=\"font-size:13px;color:#64748b;\">এই অ্যাকাউন্টে এখনো কোনো ট্রানজেকশন হিস্টোরি নেই।</div></div>";
+      return;
+    }
+    area.innerHTML = list.map(function (tx) {
+      var txCode = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var methodVal = escapeHtml(tx.method || "Add Money");
+      var systemVal = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amtVal = Number(tx.amount || 0).toFixed(2);
+      var orderDate = formatDateSafe(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confirmedRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confirmedDate = isDone ? (formatDateSafe(confirmedRaw) || formatDateSafe(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07),inset 0 1px 0 rgba(255,255,255,.9);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(orderDate) + "</div>" +
+            (confirmedDate ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confirmedDate) + "</div>" : "") +
+          "</div>" +
+          statusBadgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + methodVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + systemVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amtVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + txCode + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  async function syncAndRender() {
+    bindCaptureListeners();
+    renderCardsNow();
+    var area = document.getElementById("fcTxMainArea");
+    if (!area) return;
+    var u = getActiveUser();
+    var sb = getSb();
+    if (sb && typeof sb.from === "function" && u && u.id && u.id !== "default_user") {
+      try {
+        var r = await sb.from("transactions").select("*").eq("user_id", u.id).order("created_at", { ascending: false });
+        if (r && Array.isArray(r.data) && r.data.length) {
+          var localList = readStoredTx(u);
+          writeStoredTx(u, r.data.concat(localList));
+          renderCardsNow();
+        }
+      } catch (_) {}
+    }
+  }
+  syncAndRender();
+  window.addEventListener("DOMContentLoaded", syncAndRender);
+  window.addEventListener("load", syncAndRender);
+  setTimeout(renderCardsNow, 250);
+  setTimeout(renderCardsNow, 800);
+})();
+</script>
+<script id="fcSharedTxHistoryFix">
+(function () {
+  var SHARED_KEY = "fc_shared_tx_history_v1";
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim(),
+            balance: Number(u.balance || 0)
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim(),
+              balance: 0
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function readSharedList() {
+    var map = new Map();
+    try {
+      var arr = JSON.parse(localStorage.getItem(SHARED_KEY) || "[]");
+      if (Array.isArray(arr)) {
+        arr.forEach(function (item) {
+          if (!item || typeof item !== "object") return;
+          var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+          if (!map.has(key)) map.set(key, item);
+        });
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/^fc_tx_v2__|^fc_permanent_tx_v1__/i.test(k)) {
+        try {
+          var extra = JSON.parse(localStorage.getItem(k) || "[]");
+          if (Array.isArray(extra)) {
+            extra.forEach(function (item) {
+              if (!item || typeof item !== "object") return;
+              var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+              if (!map.has(key)) map.set(key, item);
+            });
+          }
+        } catch (_) {}
+      }
+    }
+    return Array.from(map.values());
+  }
+  function writeSharedList(list) {
+    var map = new Map();
+    (Array.isArray(list) ? list : []).forEach(function (item) {
+      if (!item || typeof item !== "object") return;
+      var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+      if (!map.has(key)) map.set(key, item);
+    });
+    var clean = Array.from(map.values());
+    try { localStorage.setItem(SHARED_KEY, JSON.stringify(clean)); } catch (_) {}
+    var u = getActiveUser();
+    if (u && (u.id || u.email)) {
+      var uidKey = encodeURIComponent(String(u.id || u.email).trim().toLowerCase());
+      try {
+        localStorage.setItem("fc_tx_v2__" + uidKey, JSON.stringify(clean));
+        localStorage.setItem("fc_permanent_tx_v1__" + uidKey, JSON.stringify(clean));
+      } catch (_) {}
+    }
+  }
+  function detectSystem(scope) {
+    var root = scope || document;
+    var q = new URLSearchParams(window.location.search || "");
+    var qSys = String(q.get("method") || q.get("gateway") || q.get("system") || q.get("provider") || "").trim();
+    if (qSys) return qSys;
+    var sel = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (sel) {
+      var m = sel.getAttribute("data-method") || sel.getAttribute("data-gateway") || sel.value || sel.innerText || "";
+      m = String(m).trim().split("\n")[0].trim();
+      if (m) return m;
+    }
+    var txt = String((root.body && root.body.innerText) || root.innerText || "");
+    var match = txt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়|CellFin|Tap|SureCash)\b/i);
+    return match ? match[0] : "bKash / Mobile Banking";
+  }
+  function getQueryAmount() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var a = parseFloat(q.get("amount") || "0");
+      return isNaN(a) ? 0 : a;
+    } catch (_) { return 0; }
+  }
+  function captureTx(scope) {
+    var root = scope || document;
+    var fields = Array.from(root.querySelectorAll("input, select, textarea"));
+    var txId = "";
+    var amount = getQueryAmount();
+    var sys = detectSystem(root);
+    fields.forEach(function (el) {
+      var val = String(el.value || "").trim();
+      if (!val) return;
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "") + " " + (el.getAttribute("aria-label") || "")).toLowerCase();
+      if (el.tagName === "SELECT" || /method|gateway|payment|system|provider|bkash|nagad|rocket|upay/i.test(meta)) {
+        sys = val;
+      } else if (/trx|tx|transaction|id|ref|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        if (!txId) txId = val;
+      } else if (el.type === "number" || /amount|tk|৳|bdt|price|money|deposit/i.test(meta)) {
+        var n = parseFloat(val.replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) amount = n;
+      }
+    });
+    if (!txId) return null;
+    var u = getActiveUser();
+    return {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "user",
+      owner_key: u ? u.id : "user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amount || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+  }
+  function saveTx(tx) {
+    if (!tx || !tx.id) return;
+    var list = readSharedList();
+    list.unshift(tx);
+    writeSharedList(list);
+  }
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function formatDateSafe(val) {
+    if (!val) return "";
+    var d = new Date(val);
+    if (isNaN(d.getTime())) return String(val);
+    return d.toLocaleString();
+  }
+  function statusBadgeHtml(statusRaw) {
+    var st = String(statusRaw || "pending").toLowerCase();
+    var done = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (done) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function getTargetContainer() {
+    return document.getElementById("fcTxMainArea") || document.querySelector("main, .transactions-list, #transactionsList, .tx-list, #txList");
+  }
+  function renderHistory() {
+    var path = (window.location.pathname || "").toLowerCase();
+    var isTxPage = path.indexOf("transaction") !== -1 || Boolean(document.getElementById("fcTxMainArea"));
+    if (!isTxPage) return;
+    var area = getTargetContainer();
+    if (!area) return;
+    var list = readSharedList();
+    if (!list.length) return;
+    area.innerHTML = list.map(function (tx) {
+      var txCode = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var methodVal = escapeHtml(tx.method || "Add Money");
+      var systemVal = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amtVal = Number(tx.amount || 0).toFixed(2);
+      var orderDate = formatDateSafe(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confirmedRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confirmedDate = isDone ? (formatDateSafe(confirmedRaw) || formatDateSafe(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(orderDate) + "</div>" +
+            (confirmedDate ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confirmedDate) + "</div>" : "") +
+          "</div>" +
+          statusBadgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + methodVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + systemVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amtVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + txCode + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  document.addEventListener("submit", function (e) {
+    var tx = captureTx(e.target);
+    if (tx) saveTx(tx);
+  }, true);
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+    if (!btn) return;
+    var lbl = (btn.innerText || btn.value || "").toLowerCase();
+    if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(lbl)) {
+      var tx = captureTx(btn.closest("form, .modal, .card, .box, main") || document);
+      if (tx) saveTx(tx);
+    }
+  }, true);
+  renderHistory();
+  window.addEventListener("DOMContentLoaded", renderHistory);
+  window.addEventListener("load", renderHistory);
+  setTimeout(renderHistory, 300);
+  setTimeout(renderHistory, 900);
+})();
+</script>
+<script id="fcBulletproofTxEngine">
+(function () {
+  var SHARED_KEY = "fc_shared_tx_history_v1";
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim(),
+            balance: Number(u.balance || 0)
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim(),
+              balance: 0
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function readAllTx() {
+    var map = new Map();
+    var keysToCheck = [SHARED_KEY];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/^fc_tx_v2__|^fc_permanent_tx_v1__/i.test(k) && keysToCheck.indexOf(k) === -1) {
+        keysToCheck.push(k);
+      }
+    }
+    keysToCheck.forEach(function (sk) {
+      try {
+        var arr = JSON.parse(localStorage.getItem(sk) || "[]");
+        if (Array.isArray(arr)) {
+          arr.forEach(function (tx) {
+            if (!tx || typeof tx !== "object") return;
+            var id = String(tx.id || tx.tx_id || tx.trx_id || "").trim();
+            var key = id || String(tx.created_at || Math.random());
+            if (!map.has(key)) map.set(key, tx);
+          });
+        }
+      } catch (_) {}
+    });
+    return Array.from(map.values());
+  }
+  function writeAllTx(list) {
+    var map = new Map();
+    (Array.isArray(list) ? list : []).forEach(function (tx) {
+      if (!tx || typeof tx !== "object") return;
+      var id = String(tx.id || tx.tx_id || tx.trx_id || "").trim();
+      var key = id || String(tx.created_at || Math.random());
+      if (!map.has(key)) map.set(key, tx);
+    });
+    var clean = Array.from(map.values());
+    if (!clean.length) return;
+    var encoded = JSON.stringify(clean);
+    try { localStorage.setItem(SHARED_KEY, encoded); } catch (_) {}
+    var u = getActiveUser();
+    if (u && (u.id || u.email)) {
+      var uk = encodeURIComponent(String(u.id || u.email).trim().toLowerCase());
+      try {
+        localStorage.setItem("fc_tx_v2__" + uk, encoded);
+        localStorage.setItem("fc_permanent_tx_v1__" + uk, encoded);
+      } catch (_) {}
+    }
+  }
+  function detectGatewaySystem(scope) {
+    var root = scope || document;
+    var file = (window.location.pathname || "").toLowerCase();
+    if (file.indexOf("bkash") !== -1) return "bKash";
+    if (file.indexOf("nagad") !== -1) return "Nagad";
+    if (file.indexOf("rocket") !== -1) return "Rocket";
+    if (file.indexOf("upay") !== -1) return "Upay";
+    var q = new URLSearchParams(window.location.search || "");
+    var qm = String(q.get("method") || q.get("gateway") || q.get("system") || "").trim();
+    if (qm) return qm;
+    var active = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (active) {
+      var val = active.getAttribute("data-method") || active.getAttribute("data-gateway") || active.value || active.innerText || "";
+      val = String(val).trim().split("\n")[0].trim();
+      if (val) return val;
+    }
+    var bodyTxt = String((document.body && document.body.innerText) || "");
+    var hit = bodyTxt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়)\b/i);
+    return hit ? hit[0] : "bKash / Mobile Banking";
+  }
+  function readAmountVal(scope) {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var qa = parseFloat(q.get("amount") || "0");
+      if (!isNaN(qa) && qa > 0) return qa;
+    } catch (_) {}
+    var root = scope || document;
+    var els = Array.from(root.querySelectorAll("input, [data-amount], [data-price], #payAmount, #amount, .amount, .price"));
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var raw = el.value !== undefined && el.value !== "" ? el.value : (el.getAttribute("data-amount") || el.getAttribute("data-price") || el.innerText || "");
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "")).toLowerCase();
+      if (/amount|tk|৳|bdt|price|pay|deposit/i.test(meta) || el.id === "payAmount") {
+        var n = parseFloat(String(raw).replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) return n;
+      }
+    }
+    return 0;
+  }
+  function readTxIdVal(scope) {
+    var root = scope || document;
+    var inputs = Array.from(root.querySelectorAll("input[type='text'], input:not([type]), input[type='search'], input[type='number'], textarea"));
+    for (var i = 0; i < inputs.length; i++) {
+      var inp = inputs[i];
+      var v = String(inp.value || "").trim();
+      if (!v) continue;
+      var meta = ((inp.id || "") + " " + (inp.name || "") + " " + (inp.placeholder || "") + " " + (inp.getAttribute("aria-label") || "")).toLowerCase();
+      if (/trx|tx|transaction|id|ref|code|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        return v;
+      }
+    }
+    for (var j = 0; j < inputs.length; j++) {
+      var v2 = String(inputs[j].value || "").trim();
+      if (v2 && v2.length >= 4) return v2;
+    }
+    return "";
+  }
+  function captureAndPersist(scope) {
+    var txId = readTxIdVal(scope);
+    if (!txId) return null;
+    var u = getActiveUser();
+    var sys = detectGatewaySystem(scope);
+    var amt = readAmountVal(scope);
+    var txObj = {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "user",
+      owner_key: u ? u.id : "user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amt || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+    var list = readAllTx();
+    list.unshift(txObj);
+    writeAllTx(list);
+    return txObj;
+  }
+  function hookVerifyActions() {
+    if (document.body && document.body.dataset.fcBpHooked === "1") return;
+    if (document.body) document.body.dataset.fcBpHooked = "1";
+    document.addEventListener("submit", function (e) {
+      captureAndPersist(e.target || document);
+    }, true);
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+      if (!btn) return;
+      var txt = (btn.innerText || btn.value || "").toLowerCase();
+      if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(txt)) {
+        captureAndPersist(btn.closest("form, .modal, .card, .box, main") || document);
+      }
+    }, true);
+  }
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function fmtDate(dVal) {
+    if (!dVal) return "";
+    var d = new Date(dVal);
+    return isNaN(d.getTime()) ? String(dVal) : d.toLocaleString();
+  }
+  function badgeHtml(stRaw) {
+    var st = String(stRaw || "pending").toLowerCase();
+    var ok = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (ok) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function renderTxList() {
+    var path = (window.location.pathname || "").toLowerCase();
+    var isTx = path.indexOf("transaction") !== -1 || Boolean(document.getElementById("fcTxMainArea"));
+    if (!isTx) return;
+    var area = document.getElementById("fcTxMainArea") || document.querySelector("main");
+    if (!area) return;
+    var list = readAllTx();
+    if (!list.length) return;
+    area.innerHTML = list.map(function (tx) {
+      var code = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var method = escapeHtml(tx.method || "Add Money");
+      var sys = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amt = Number(tx.amount || 0).toFixed(2);
+      var dt = fmtDate(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confDt = isDone ? (fmtDate(confRaw) || fmtDate(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(dt) + "</div>" +
+            (confDt ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confDt) + "</div>" : "") +
+          "</div>" +
+          badgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + method + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + sys + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amt + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + code + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  hookVerifyActions();
+  renderTxList();
+  window.addEventListener("DOMContentLoaded", function () { hookVerifyActions(); renderTxList(); });
+  window.addEventListener("load", function () { hookVerifyActions(); renderTxList(); });
+  setTimeout(renderTxList, 250);
+  setTimeout(renderTxList, 800);
+})();
+</script>
+</body>
+</html>

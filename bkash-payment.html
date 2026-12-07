@@ -1,0 +1,1742 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8ff">
+  <title>FC Top Up | bKash Payment</title>
+
+  <style>
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:Arial,Helvetica,"Noto Sans Bengali",sans-serif;
+  background:#f4f8ff;
+  color:#65768d;
+}
+
+html{background:#f4f8ff}
+
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  padding:0 0 24px;
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 15px 15px,rgba(18,104,223,.035) 1.5px,transparent 2px) 0 0/28px 28px,
+    #f4f8ff;
+}
+
+.top-bar{
+  width:calc(100% - 48px);
+  max-width:650px;
+  height:58px;
+  margin:16px auto 0;
+  padding:0 14px;
+  background:#fff;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 3px 14px rgba(25,55,100,.06);
+}
+
+.back-link,.close-link{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  color:#7d91a8;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.back-link svg{
+  width:25px;
+  height:25px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.close-link{
+  font-size:32px;
+  font-weight:300;
+  line-height:1;
+}
+
+.content{
+  width:calc(100% - 48px);
+  max-width:650px;
+  margin:22px auto 0;
+  text-align:center;
+}
+
+.bkash-logo{
+  width:160px;
+  height:74px;
+  margin:0 auto 18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.bkash-logo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.merchant-box,.amount-box{
+  width:100%;
+  background:#fff;
+  border-radius:11px;
+  box-shadow:0 3px 12px rgba(25,55,100,.055);
+  margin-bottom:12px;
+}
+
+.merchant-box{
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  padding:11px 16px;
+  gap:14px;
+  text-align:left;
+}
+
+.merchant-logo{
+  width:58px;
+  height:58px;
+  flex:0 0 58px;
+  border:1.5px solid #edf1f5;
+  border-radius:50%;
+  background:#fff;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.merchant-logo img{
+  width:46px;
+  height:46px;
+  object-fit:contain;
+}
+
+.merchant-name{
+  font-size:19px;
+  line-height:1.25;
+  font-weight:800;
+  color:#697b91;
+}
+
+.amount-box{
+  min-height:64px;
+  display:flex;
+  align-items:center;
+  padding:0 20px;
+  text-align:left;
+  font-size:24px;
+  line-height:1.2;
+  font-weight:800;
+  color:#687a91;
+}
+
+.amount-box span{margin-left:5px}
+
+.instruction-box{
+  width:100%;
+  margin-top:14px;
+  padding:18px 17px 13px;
+  background:#d21872;
+  border-radius:11px;
+  color:#fff;
+  text-align:left;
+}
+
+.instruction-title{
+  margin:0 0 13px;
+  text-align:center;
+  font-size:20px;
+  line-height:1.35;
+  font-weight:800;
+}
+
+.transaction-input{
+  display:block;
+  width:100%;
+  height:48px;
+  border:2px solid #f2b4ce;
+  border-radius:9px;
+  outline:none;
+  padding:0 13px;
+  background:#fff;
+  color:#65768d;
+  font-size:16px;
+  font-weight:600;
+  margin:0 0 12px;
+}
+
+.transaction-input::placeholder{
+  color:#8793a2;
+  opacity:1;
+}
+
+.step{
+  position:relative;
+  padding:11px 0 11px 22px;
+  border-bottom:1px solid rgba(255,255,255,.15);
+  font-size:15px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+
+.step::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:17px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#fff;
+}
+
+.step:last-child{border-bottom:0}
+
+.number{
+  color:#fff200;
+  font-weight:800;
+  white-space:normal;
+}
+
+.copy-row{
+  margin-top:6px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.copy-number{
+  color:#fff200;
+  font-weight:800;
+  font-size:17px;
+  overflow-wrap:anywhere;
+}
+
+.copy-btn{
+  border:0;
+  border-radius:8px;
+  padding:7px 13px;
+  background:#b9145f;
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.verify-btn{
+  display:block;
+  width:100%;
+  height:54px;
+  margin-top:18px;
+  border:0;
+  border-radius:10px;
+  background:#c90024;
+  color:#fff;
+  font-size:20px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(201,0,36,.12);
+}
+
+.verify-message{
+  min-height:20px;
+  margin-top:8px;
+  text-align:center;
+  color:#c90024;
+  font-size:13px;
+  font-weight:700;
+}
+
+@media(max-width:700px){
+  .top-bar{width:calc(100% - 48px)}
+  .content{
+    width:calc(100% - 48px);
+    margin-top:22px;
+  }
+}
+
+@media(max-width:390px){
+  .top-bar{
+    width:calc(100% - 36px);
+    height:54px;
+    margin-top:13px;
+    border-radius:11px;
+  }
+
+  .content{
+    width:calc(100% - 36px);
+    margin-top:18px;
+  }
+
+  .bkash-logo{
+    width:145px;
+    height:68px;
+    margin-bottom:15px;
+  }
+
+  .merchant-box{
+    min-height:70px;
+    padding:9px 12px;
+    gap:11px;
+  }
+
+  .merchant-logo{
+    width:52px;
+    height:52px;
+    flex-basis:52px;
+  }
+
+  .merchant-logo img{
+    width:41px;
+    height:41px;
+  }
+
+  .merchant-name{font-size:17px}
+
+  .amount-box{
+    min-height:58px;
+    padding:0 16px;
+    font-size:22px;
+  }
+
+  .instruction-box{
+    margin-top:12px;
+    padding:16px 13px 11px;
+  }
+
+  .instruction-title{
+    font-size:18px;
+    margin-bottom:11px;
+  }
+
+  .transaction-input{
+    height:44px;
+    font-size:15px;
+    padding:0 10px;
+  }
+
+  .step{
+    padding:10px 0 10px 20px;
+    font-size:14px;
+    line-height:1.5;
+  }
+
+  .step::before{
+    top:16px;
+    width:8px;
+    height:8px;
+  }
+
+  .copy-number{font-size:16px}
+
+  .copy-btn{
+    font-size:13px;
+    padding:6px 11px;
+  }
+
+  .verify-btn{
+    height:50px;
+    margin-top:15px;
+    font-size:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <a class="back-link" href="payment.html" id="paymentBackLink" aria-label="Back">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 18 9 12l6-6"/>
+        <circle cx="12" cy="12" r="9"/>
+      </svg>
+    </a>
+
+    <a class="close-link" href="index.html#home" aria-label="Close">×</a>
+  </header>
+
+  <main class="content">
+
+    <div class="bkash-logo"><img src="assets/fc-bkash-premium.png" alt="bKash"></div>
+
+    <section class="merchant-box">
+      <div class="merchant-logo">
+        <img src="assets/prime-top-up-logo.png" alt="FC Top Up">
+      </div>
+
+      <div class="merchant-name">FC TOP UP</div>
+    </section>
+
+    <div class="amount-box">
+      ৳ <span id="amountDisplay">0.00</span>
+    </div>
+
+    <section class="instruction-box">
+
+      <h1 class="instruction-title">ট্রানজেকশন আইডি দিন</h1>
+
+      <div style="position:relative;width:100%;display:block;"><input style="padding-right:42px;width:100%;box-sizing:border-box;"
+        class="transaction-input"
+        id="transactionId"
+        type="text"
+        inputmode="text"
+        autocomplete="off"
+        placeholder="ট্রানজেকশন আইডি দিন"
+      ><button type="button" id="pasteTrxBtn" aria-label="Paste" title="Paste" style="position:absolute;right:8px;top:21px;transform:translateY(-50%);width:32px;height:32px;border:none;background:transparent;color:#555;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:2;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M9 12h6"></path></svg></button></div>
+
+      <div class="step">
+        *247# ডায়াল করে আপনার bKash মোবাইল মেনুতে যান অথবা bKash অ্যাপ খুলুন।
+      </div>
+
+      <div class="step">
+        Send Money -এ ক্লিক করুন।
+      </div>
+
+      <div class="step">
+        উপরের নম্বরে টাকা পাঠান।
+        <div class="copy-row">
+          <span class="copy-number" id="bkashNumber">01759342641</span>
+          <button style="display:inline-flex;align-items:center;justify-content:center;" class="copy-btn copy-num-btn" type="button" id="copyNumberBtn"><span class="copy-svg-wrap" style="display:inline-flex;align-items:center;justify-content:center;pointer-events:none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span></button>
+        </div>
+      </div>
+
+      <div class="step">
+        টাকার পরিমাণ:
+        <span class="number" id="instructionAmount">0.00</span>
+      </div>
+
+      <div class="step">
+        নিশ্চিত করে এখন আপনার bKash PIN লিখুন।
+      </div>
+
+      <div class="step">
+        টাকা পাঠান এবং ট্রানজেকশন আইডি কপি করুন।
+      </div>
+
+      <div class="step">
+        ট্রানজেকশন আইডি লিখে ভেরিফাই চাপুন।
+      </div>
+
+    </section>
+
+    <button class="verify-btn" type="button" id="verifyBtn">
+      ভেরিফাই
+    </button>
+
+    <div class="verify-message" id="verifyMessage"></div>
+
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const paymentBackLink = document.getElementById("paymentBackLink");
+    if (paymentBackLink) {
+      const currentAmount = params.get("amount");
+      if (currentAmount && Number.isFinite(Number(currentAmount)) && Number(currentAmount) > 0) {
+        paymentBackLink.href =
+          "payment.html?amount=" + encodeURIComponent(Number(currentAmount).toFixed(2));
+      }
+    }
+
+    const amount = Number(params.get("amount"));
+
+    const amountDisplay = document.getElementById("amountDisplay");
+    const instructionAmount = document.getElementById("instructionAmount");
+    const transactionId = document.getElementById("transactionId");
+    const copyNumberBtn = document.getElementById("copyNumberBtn");
+    const bkashNumber = document.getElementById("bkashNumber");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const verifyMessage = document.getElementById("verifyMessage");
+
+    const formattedAmount =
+      Number.isFinite(amount) && amount > 0
+        ? amount.toFixed(2)
+        : "0.00";
+
+    amountDisplay.textContent = formattedAmount;
+    instructionAmount.textContent = formattedAmount;
+
+    copyNumberBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(bkashNumber.textContent.trim());
+        copyNumberBtn.textContent = "কপি হয়েছে";
+      } catch {
+        const temp = document.createElement("input");
+        temp.value = bkashNumber.textContent.trim();
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+        copyNumberBtn.textContent = "কপি হয়েছে";
+      }
+
+      window.setTimeout(() => {
+        copyNumberBtn.textContent = "কপি";
+      }, 1500);
+    });
+
+    verifyBtn.addEventListener("click", () => {
+      const trx = transactionId.value.trim();
+
+      if (!trx) {
+        transactionId.focus();
+        transactionId.setCustomValidity("ট্রানজেকশন আইডি দিন।");
+        transactionId.reportValidity();
+        transactionId.setCustomValidity("");
+        return;
+      }
+
+      verifyMessage.textContent =
+        "";
+    });
+  </script>
+
+<!-- BLUR_NAV_TRANSITION_V1 -->
+<!-- BLUR_NAV_TRANSITION_V1 -->
+<script>(function(){const el=document.createElement("div");el.className="page-blur-transition";el.setAttribute("aria-hidden","true");el.innerHTML="<div class=\"page-blur-spinner\"></div>";function mount(){if(document.body&&!document.querySelector(".page-blur-transition"))document.body.appendChild(el);}function show(){mount();el.classList.add("is-active");}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}window.addEventListener("pageshow",function(){el.classList.remove("is-active");});window.addEventListener("beforeunload",function(){show();});document.addEventListener("click",function(e){const a=e.target.closest("a[href]");if(!a)return;const h=(a.getAttribute("href")||"").trim();if(!h||h.startsWith("#")||h.startsWith("javascript:")||a.target==="_blank")return;show();},true);})();</script>
+<!-- /BLUR_NAV_TRANSITION_V1 -->
+  <script type="module">
+    
+    function readLocalPendingTrx() {
+      try {
+        const arr = JSON.parse(localStorage.getItem("pending_add_money_requests") || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function writeLocalPendingTrx(arr) {
+      try {
+        localStorage.setItem("pending_add_money_requests", JSON.stringify(arr));
+      } catch (e) {}
+    }
+    function showTrxStatus(msg, isErr) {
+      let box = document.getElementById("trxVerifyStatus");
+      if (!box) {
+        const btns = Array.from(document.querySelectorAll("button"));
+        const verifyBtn = document.getElementById("verifyBtn") || btns.find((b) => /ভেরিফাই/i.test(b.textContent || ""));
+        box = document.createElement("div");
+        box.id = "trxVerifyStatus";
+        box.style.marginTop = "10px";
+        box.style.fontSize = "13px";
+        box.style.fontWeight = "600";
+        box.style.textAlign = "center";
+        if (verifyBtn && verifyBtn.parentNode) {
+          verifyBtn.parentNode.insertBefore(box, verifyBtn.nextSibling);
+        }
+      }
+      box.textContent = msg;
+      box.style.color = isErr ? "#ff4d4f" : "#15803d";
+    }
+  
+    const pasteBtn = document.getElementById("pasteTrxBtn");
+    const trxInput = document.getElementById("transactionId");
+    if (pasteBtn && trxInput) {
+      let lastCopiedTrx = "";
+      document.addEventListener("copy", function () {
+        const sel = (window.getSelection && window.getSelection().toString() || "").trim();
+        if (sel) lastCopiedTrx = sel;
+        else if (document.activeElement && typeof document.activeElement.value === "string") {
+          const v = document.activeElement.value.trim();
+          if (v) lastCopiedTrx = v;
+        }
+      });
+      pasteBtn.addEventListener("click", async function () {
+        trxInput.focus();
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const clipText = (await navigator.clipboard.readText() || "").trim();
+            if (clipText) {
+              trxInput.value = clipText;
+              trxInput.dispatchEvent(new Event("input", { bubbles: true }));
+              
+              return;
+            }
+          }
+        } catch (err) {}
+        if (lastCopiedTrx) {
+          trxInput.value = lastCopiedTrx;
+          trxInput.dispatchEvent(new Event("input", { bubbles: true }));
+          
+          return;
+        }
+        try {
+          if (document.execCommand && document.execCommand("paste") && trxInput.value.trim()) {
+            trxInput.dispatchEvent(new Event("input", { bubbles: true }));
+            
+          }
+        } catch (err) {}
+      });
+    }
+
+    window.handleManualTrxVerify = async function (amountVal) {
+      const inp = document.getElementById("transactionId");
+      const trxId = String(inp ? inp.value : "").trim().toUpperCase();
+      let draft = {};
+      try { draft = JSON.parse(localStorage.getItem("fc_instant_order_draft") || "{}"); } catch (_) {}
+
+      const bodyText = document.body.innerText || "";
+      const numMatch = bodyText.match(/01[3-9]\d{8}/);
+      const payNumber = numMatch ? numMatch[0] : "bKash";
+      const amtMatch = bodyText.match(/\d+(?:\.\d{1,2})?/);
+      const amt = parseFloat(draft.amount || amountVal || (amtMatch ? amtMatch[0] : "0")) || 0;
+      const pkgName = draft.package_name || "bKash Instant Top Up";
+      const playerId = draft.player_id || "-";
+
+      if (!trxId || trxId.length < 4) {
+        showTrxStatus("সঠিক Transaction ID দিন।", true);
+        return false;
+      }
+
+      const localList = readLocalPendingTrx();
+      const isDupLocal = localList.some((x) => String(x.trx_id || "").toUpperCase() === trxId);
+      if (isDupLocal) {
+        showTrxStatus("এই TrxID ইতিমধ্যে জমা দেওয়া হয়েছে।", true);
+        return false;
+      }
+
+      if (window.supabaseClient && typeof window.supabaseClient.from === "function") {
+        const { data: dupRows } = await window.supabaseClient
+          .from("add_money_requests")
+          .select("id")
+          .eq("trx_id", trxId)
+          .limit(1);
+        if (Array.isArray(dupRows) && dupRows.length > 0) {
+          showTrxStatus("এই TrxID ইতিমধ্যে জমা দেওয়া হয়েছে।", true);
+          return false;
+        }
+        const { error: insErr } = await window.supabaseClient
+          .from("add_money_requests")
+          .insert([{
+            amount: amt,
+            trx_id: trxId,
+            method: "bKash",
+            number: payNumber,
+            package_name: pkgName,
+            player_id: playerId,
+            status: "pending"
+          }]);
+        if (insErr) console.warn("Supabase insert fallback:", insErr.message);
+      }
+
+      const nowIso = new Date().toISOString();
+      const orderNum = "Order #" + String(Date.now()).slice(-6);
+      const newRecord = {
+        id: orderNum,
+        method: "bKash",
+        number: payNumber,
+        amount: amt,
+        trx_id: trxId,
+        package_name: pkgName,
+        player_id: playerId,
+        status: "pending",
+        created_at: nowIso,
+        updated_at: nowIso
+      };
+
+      localList.unshift(newRecord);
+      writeLocalPendingTrx(localList);
+
+      let ordersList = [];
+      try { ordersList = JSON.parse(localStorage.getItem("fc_instant_orders") || "[]"); } catch (_) {}
+      if (!Array.isArray(ordersList)) ordersList = [];
+      ordersList.unshift(newRecord);
+      (() => {
+    try {
+      const activeU = JSON.parse(localStorage.getItem("fc_active_user") || "null");
+      if (activeU && typeof orders !== "undefined" && Array.isArray(orders) && orders[0] && !orders[0].user_id) {
+        orders[0].user_id = activeU.id;
+        orders[0].user_email = activeU.email;
+        orders[0].owner_key = activeU.id;
+      }
+    } catch (_) {}
+  })(), localStorage.setItem("fc_instant_orders", JSON.stringify(ordersList));
+
+      showTrxStatus("ট্রানজেকশন আইডি জমা নেওয়া হয়েছে।", false);
+      setTimeout(function () {
+        window.location.href = "my-transactions.html?autoToOrders=1";
+      }, 1000);
+      return true;
+    };
+  </script>
+
+  
+
+  <script type="module">
+    const COPY_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    const CHECK_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+    function setCopyButtonState(btn, copied) {
+      if (!btn) return;
+      let wrap = btn.querySelector(".copy-svg-wrap");
+      if (!wrap) {
+        btn.innerHTML = "";
+        wrap = document.createElement("span");
+        wrap.className = "copy-svg-wrap";
+        wrap.style.cssText = "display:inline-flex;align-items:center;justify-content:center;pointer-events:none;";
+        btn.appendChild(wrap);
+      }
+      wrap.innerHTML = copied ? CHECK_ICON : COPY_ICON;
+    }
+
+    document.querySelectorAll("button.copy-num-btn").forEach((b) => setCopyButtonState(b, false));
+
+    document.addEventListener("click", async function (e) {
+      const btn = e.target.closest("button");
+      if (!btn || btn.id === "pasteTrxBtn") return;
+      if (!btn.classList.contains("copy-num-btn") && !btn.querySelector(".copy-svg-wrap")) return;
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      let textToCopy = btn.getAttribute("data-copy-text") || "";
+      if (!textToCopy) {
+        const container = btn.closest("div, p, li, section") || document.body;
+        const match = (container.innerText || "").match(/01[3-9]\d{8}/);
+        if (match) textToCopy = match[0];
+      }
+
+      if (textToCopy) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(textToCopy);
+          } else {
+            throw new Error("no clipboard");
+          }
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = textToCopy;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText = "position:fixed;left:-9999px;opacity:0;";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+      }
+
+      setCopyButtonState(btn, true);
+      clearTimeout(btn._svgRevertTimer);
+      btn._svgRevertTimer = setTimeout(function () {
+        setCopyButtonState(btn, false);
+      }, 1500);
+    }, true);
+
+    const pasteBtn = document.getElementById("pasteTrxBtn");
+    const trxInput = document.getElementById("transactionId");
+    if (pasteBtn && trxInput) {
+      pasteBtn.addEventListener("click", async function (e) {
+        e.preventDefault();
+        trxInput.focus();
+        let pasted = "";
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+            pasted = ((await navigator.clipboard.readText()) || "").trim();
+          }
+        } catch (_) {}
+        if (!pasted) {
+          try {
+            if (document.queryCommandSupported && document.queryCommandSupported("paste")) {
+              document.execCommand("paste");
+              pasted = (trxInput.value || "").trim();
+            }
+          } catch (_) {}
+        }
+        if (pasted) {
+          trxInput.value = pasted;
+          trxInput.dispatchEvent(new Event("input", { bubbles: true }));
+          trxInput.dispatchEvent(new Event("change", { bubbles: true }));
+        } else {
+          trxInput.click();
+        }
+      });
+    }
+  </script>
+
+  <script type="module">
+    document.addEventListener("click", async function (e) {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const isVerify = btn.id === "verifyBtn" || /ভেরিফাই/i.test(btn.textContent || "");
+      if (!isVerify) return;
+      if (typeof window.handleManualTrxVerify === "function") {
+        const amtEl = document.querySelector("[data-amount]");
+        const amtVal = amtEl ? amtEl.getAttribute("data-amount") : "";
+        await window.handleManualTrxVerify(amtVal);
+      }
+    });
+  </script>
+
+
+
+<script type="module">
+  (function applyAutoAmount() {
+    let draft = {};
+    try { draft = JSON.parse(localStorage.getItem("fc_instant_order_draft") || "{}"); } catch (_) {}
+    if (!draft || !draft.amount) return;
+    const amtFormatted = Number(draft.amount).toFixed(2);
+
+    const amtInput = document.querySelector("input[id*="amount" i], input[name*="amount" i]");
+    if (amtInput) {
+      amtInput.value = amtFormatted;
+      amtInput.readOnly = true;
+      amtInput.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    document.querySelectorAll("span, div, p, b, strong, h1, h2, h3").forEach((el) => {
+      if (el.children.length === 0) {
+        const txt = (el.textContent || "").trim();
+        if (/^৳?s*50.00$|^৳?s*100.00$|^৳?s*20.00$/i.test(txt)) {
+          el.textContent = txt.includes("৳") ? "৳ " + amtFormatted : amtFormatted;
+        }
+      }
+    });
+  })();
+</script>
+<script type="module">
+  function saveInstantOrderDraft(patch) {
+    let cur = {};
+    try { cur = JSON.parse(localStorage.getItem("fc_instant_order_draft") || "{}"); } catch (_) {}
+    const next = Object.assign({}, cur, patch, { updatedAt: Date.now() });
+    localStorage.setItem("fc_instant_order_draft", JSON.stringify(next));
+  }
+
+  function extractPackageAndUid() {
+    const uidInput = document.querySelector('input[name*="uid" i], input[id*="uid" i], input[placeholder*="uid" i], input[placeholder*="player" i], input[type="tel"], input[type="number"]');
+    const uidVal = uidInput ? String(uidInput.value || "").trim() : "";
+
+    const activePkg = document.querySelector('.active, .selected, [aria-checked="true"], [data-selected="true"], [class*="active"], [class*="selected"]');
+    let pkgName = "";
+    let pkgPrice = "";
+
+    if (activePkg) {
+      const txt = (activePkg.innerText || "").trim();
+      const priceMatch = txt.match(/(?:৳|BDT|Tk)?\s*(\d+(?:\.\d{1,2})?)/i);
+      if (priceMatch) pkgPrice = priceMatch[1];
+      const lines = txt.split("\n").map((s) => s.trim()).filter(Boolean);
+      pkgName = lines.find((l) => !/^(৳|BDT|\d+(?:\.\d+)?)$/i.test(l)) || lines[0] || "";
+    }
+
+    if (!pkgPrice) {
+      const amtEl = document.querySelector("[data-amount], [data-price], #totalPrice, #amount, .total-price, .price");
+      if (amtEl) {
+        const raw = amtEl.getAttribute("data-amount") || amtEl.getAttribute("data-price") || amtEl.textContent || "";
+        const m = String(raw).match(/(\d+(?:\.\d{1,2})?)/);
+        if (m) pkgPrice = m[1];
+      }
+    }
+
+    if (!pkgName) {
+      const pkgEl = document.querySelector("[data-package], #packageName, .package-name");
+      if (pkgEl) pkgName = (pkgEl.getAttribute("data-package") || pkgEl.textContent || "").trim();
+    }
+
+    if (uidVal || pkgName || pkgPrice) {
+      saveInstantOrderDraft({
+        player_id: uidVal || undefined,
+        package_name: pkgName || undefined,
+        amount: pkgPrice ? parseFloat(pkgPrice) : undefined
+      });
+    }
+  }
+
+  document.addEventListener("input", extractPackageAndUid, true);
+  document.addEventListener("change", extractPackageAndUid, true);
+  document.addEventListener("click", function (e) {
+    extractPackageAndUid();
+    const btn = e.target.closest("button, a, div");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim().toLowerCase();
+    if (t.includes("instant") || t.includes("buy now") || t.includes("buy")) {
+      extractPackageAndUid();
+    }
+  }, true);
+</script>
+
+<script src="fc-auth-orders.js"></script>
+
+
+
+
+
+
+
+<script id="fcPermanentTxEngine">
+(function () {
+  var BACKUP_PREFIX = "fc_permanent_tx_v1__";
+  function getSb() {
+    return window.supabaseClient || window.supabase || window._supabase || null;
+  }
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim()
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim()
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function userKeys(u) {
+    if (!u) return ["default_user"];
+    var list = [];
+    if (u.id) list.push(encodeURIComponent(String(u.id).trim().toLowerCase()));
+    if (u.email && u.email !== u.id) list.push(encodeURIComponent(String(u.email).trim().toLowerCase()));
+    return list.length ? list : ["default_user"];
+  }
+  function isMine(tx, u) {
+    if (!tx || typeof tx !== "object") return false;
+    if (!u) return true;
+    var uid = String(u.id || "").trim().toLowerCase();
+    var em = String(u.email || "").trim().toLowerCase();
+    var tUid = String(tx.user_id || tx.uid || "").trim().toLowerCase();
+    var tOwn = String(tx.owner_key || tx.owner || "").trim().toLowerCase();
+    var tEm = String(tx.user_email || tx.email || "").trim().toLowerCase();
+    if (!tUid && !tOwn && !tEm) return true;
+    return Boolean((uid && (tUid === uid || tOwn === uid)) || (em && (tEm === em || tOwn === em)));
+  }
+  function readStoredTx(u) {
+    var map = new Map();
+    var keys = userKeys(u);
+    var storageNames = [];
+    keys.forEach(function (k) {
+      storageNames.push("fc_tx_v2__" + k);
+      storageNames.push(BACKUP_PREFIX + k);
+    });
+    storageNames.push(BACKUP_PREFIX + "default_user");
+    storageNames.forEach(function (sk) {
+      try {
+        var arr = JSON.parse(localStorage.getItem(sk) || "[]");
+        if (Array.isArray(arr)) {
+          arr.forEach(function (item) {
+            if (!item || !isMine(item, u)) return;
+            var uniq = String(item.id || item.tx_id || item.trx_id || item.created_at || "");
+            if (!uniq) uniq = "tx_" + Math.random();
+            if (!map.has(uniq)) map.set(uniq, item);
+          });
+        }
+      } catch (_) {}
+    });
+    return Array.from(map.values());
+  }
+  function writeStoredTx(u, items) {
+    var keys = userKeys(u);
+    var map = new Map();
+    (Array.isArray(items) ? items : []).forEach(function (item) {
+      if (!item || !isMine(item, u)) return;
+      var uniq = String(item.id || item.tx_id || item.trx_id || item.created_at || "");
+      if (!uniq) uniq = "tx_" + Math.random();
+      if (!map.has(uniq)) map.set(uniq, item);
+    });
+    var clean = Array.from(map.values());
+    keys.forEach(function (k) {
+      try {
+        localStorage.setItem("fc_tx_v2__" + k, JSON.stringify(clean));
+        localStorage.setItem(BACKUP_PREFIX + k, JSON.stringify(clean));
+      } catch (_) {}
+    });
+    try { localStorage.setItem(BACKUP_PREFIX + "default_user", JSON.stringify(clean)); } catch (_) {}
+  }
+  function detectSystem(scope) {
+    var root = scope || document;
+    var q = new URLSearchParams(window.location.search || "");
+    var qSys = String(q.get("method") || q.get("gateway") || q.get("system") || q.get("provider") || "").trim();
+    if (qSys) return qSys;
+    var activeEl = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (activeEl) {
+      var m = activeEl.getAttribute("data-method") || activeEl.getAttribute("data-gateway") || activeEl.value || activeEl.innerText || "";
+      m = String(m).trim().split("\n")[0].trim();
+      if (m) return m;
+    }
+    var txt = String((root.body && root.body.innerText) || root.innerText || "");
+    var match = txt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়|CellFin|Tap|SureCash)\b/i);
+    return match ? match[0] : "bKash / Mobile Banking";
+  }
+  function getQueryAmount() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var a = parseFloat(q.get("amount") || "0");
+      return isNaN(a) ? 0 : a;
+    } catch (_) { return 0; }
+  }
+  function extractTxFromPage(scope) {
+    var u = getActiveUser();
+    var root = scope || document;
+    var inputs = Array.from(root.querySelectorAll("input, select, textarea"));
+    var txId = "";
+    var amount = getQueryAmount();
+    var sys = detectSystem(root);
+    inputs.forEach(function (el) {
+      var val = String(el.value || "").trim();
+      if (!val) return;
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "") + " " + (el.getAttribute("aria-label") || "")).toLowerCase();
+      if (el.tagName === "SELECT" || /method|gateway|payment|system|provider|bkash|nagad|rocket|upay/i.test(meta)) {
+        sys = val;
+      } else if (/trx|tx|transaction|id|ref|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        if (!txId) txId = val;
+      } else if (el.type === "number" || /amount|tk|৳|bdt|price|money|deposit/i.test(meta)) {
+        var n = parseFloat(val.replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) amount = n;
+      }
+    });
+    if (!txId) return null;
+    return {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "default_user",
+      owner_key: u ? u.id : "default_user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amount || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+  }
+  async function saveTxPermanent(tx) {
+    if (!tx || !tx.id) return;
+    var u = getActiveUser();
+    if (u) {
+      tx.user_id = u.id;
+      tx.owner_key = u.id;
+      tx.user_email = u.email;
+    }
+    var existing = readStoredTx(u);
+    existing.unshift(tx);
+    writeStoredTx(u, existing);
+    var sb = getSb();
+    if (sb && typeof sb.from === "function" && u && u.id && u.id !== "default_user") {
+      try {
+        await sb.from("transactions").upsert({
+          id: tx.id,
+          user_id: u.id,
+          method: tx.method || "Add Money",
+          system: tx.system || "bKash / Mobile Banking",
+          amount: tx.amount || 0,
+          status: tx.status || "pending",
+          created_at: tx.created_at
+        }, { onConflict: "id" });
+      } catch (_) {}
+    }
+  }
+  function bindCaptureListeners() {
+    if (document.body && document.body.dataset.fcPermBound === "1") return;
+    if (document.body) document.body.dataset.fcPermBound = "1";
+    document.addEventListener("submit", function (e) {
+      var tx = extractTxFromPage(e.target);
+      if (tx) saveTxPermanent(tx);
+    }, true);
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+      if (!btn) return;
+      var lbl = (btn.innerText || btn.value || "").toLowerCase();
+      if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(lbl)) {
+        var tx = extractTxFromPage(btn.closest("form, .modal, .card, .box, main") || document);
+        if (tx) saveTxPermanent(tx);
+      }
+    }, true);
+  }
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function formatDateSafe(val) {
+    if (!val) return "";
+    var d = new Date(val);
+    if (isNaN(d.getTime())) return String(val);
+    return d.toLocaleString();
+  }
+  function statusBadgeHtml(statusRaw) {
+    var st = String(statusRaw || "pending").toLowerCase();
+    var done = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (done) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;box-shadow:0 1px 4px rgba(21,128,61,.12);white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;box-shadow:0 1px 4px rgba(180,83,9,.12);white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function renderCardsNow() {
+    var area = document.getElementById("fcTxMainArea");
+    if (!area) return;
+    var u = getActiveUser();
+    var list = readStoredTx(u);
+    if (!list.length) {
+      area.innerHTML = "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:34px 20px;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.06);\"><div style=\"font-size:17px;font-weight:700;color:#0f172a;margin-bottom:6px;\">No data found</div><div style=\"font-size:13px;color:#64748b;\">এই অ্যাকাউন্টে এখনো কোনো ট্রানজেকশন হিস্টোরি নেই।</div></div>";
+      return;
+    }
+    area.innerHTML = list.map(function (tx) {
+      var txCode = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var methodVal = escapeHtml(tx.method || "Add Money");
+      var systemVal = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amtVal = Number(tx.amount || 0).toFixed(2);
+      var orderDate = formatDateSafe(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confirmedRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confirmedDate = isDone ? (formatDateSafe(confirmedRaw) || formatDateSafe(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07),inset 0 1px 0 rgba(255,255,255,.9);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(orderDate) + "</div>" +
+            (confirmedDate ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confirmedDate) + "</div>" : "") +
+          "</div>" +
+          statusBadgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + methodVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + systemVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amtVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + txCode + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  async function syncAndRender() {
+    bindCaptureListeners();
+    renderCardsNow();
+    var area = document.getElementById("fcTxMainArea");
+    if (!area) return;
+    var u = getActiveUser();
+    var sb = getSb();
+    if (sb && typeof sb.from === "function" && u && u.id && u.id !== "default_user") {
+      try {
+        var r = await sb.from("transactions").select("*").eq("user_id", u.id).order("created_at", { ascending: false });
+        if (r && Array.isArray(r.data) && r.data.length) {
+          var localList = readStoredTx(u);
+          writeStoredTx(u, r.data.concat(localList));
+          renderCardsNow();
+        }
+      } catch (_) {}
+    }
+  }
+  syncAndRender();
+  window.addEventListener("DOMContentLoaded", syncAndRender);
+  window.addEventListener("load", syncAndRender);
+  setTimeout(renderCardsNow, 250);
+  setTimeout(renderCardsNow, 800);
+})();
+</script>
+<script id="fcSharedTxHistoryFix">
+(function () {
+  var SHARED_KEY = "fc_shared_tx_history_v1";
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim(),
+            balance: Number(u.balance || 0)
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim(),
+              balance: 0
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function readSharedList() {
+    var map = new Map();
+    try {
+      var arr = JSON.parse(localStorage.getItem(SHARED_KEY) || "[]");
+      if (Array.isArray(arr)) {
+        arr.forEach(function (item) {
+          if (!item || typeof item !== "object") return;
+          var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+          if (!map.has(key)) map.set(key, item);
+        });
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/^fc_tx_v2__|^fc_permanent_tx_v1__/i.test(k)) {
+        try {
+          var extra = JSON.parse(localStorage.getItem(k) || "[]");
+          if (Array.isArray(extra)) {
+            extra.forEach(function (item) {
+              if (!item || typeof item !== "object") return;
+              var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+              if (!map.has(key)) map.set(key, item);
+            });
+          }
+        } catch (_) {}
+      }
+    }
+    return Array.from(map.values());
+  }
+  function writeSharedList(list) {
+    var map = new Map();
+    (Array.isArray(list) ? list : []).forEach(function (item) {
+      if (!item || typeof item !== "object") return;
+      var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+      if (!map.has(key)) map.set(key, item);
+    });
+    var clean = Array.from(map.values());
+    try { localStorage.setItem(SHARED_KEY, JSON.stringify(clean)); } catch (_) {}
+    var u = getActiveUser();
+    if (u && (u.id || u.email)) {
+      var uidKey = encodeURIComponent(String(u.id || u.email).trim().toLowerCase());
+      try {
+        localStorage.setItem("fc_tx_v2__" + uidKey, JSON.stringify(clean));
+        localStorage.setItem("fc_permanent_tx_v1__" + uidKey, JSON.stringify(clean));
+      } catch (_) {}
+    }
+  }
+  function detectSystem(scope) {
+    var root = scope || document;
+    var q = new URLSearchParams(window.location.search || "");
+    var qSys = String(q.get("method") || q.get("gateway") || q.get("system") || q.get("provider") || "").trim();
+    if (qSys) return qSys;
+    var sel = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (sel) {
+      var m = sel.getAttribute("data-method") || sel.getAttribute("data-gateway") || sel.value || sel.innerText || "";
+      m = String(m).trim().split("\n")[0].trim();
+      if (m) return m;
+    }
+    var txt = String((root.body && root.body.innerText) || root.innerText || "");
+    var match = txt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়|CellFin|Tap|SureCash)\b/i);
+    return match ? match[0] : "bKash / Mobile Banking";
+  }
+  function getQueryAmount() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var a = parseFloat(q.get("amount") || "0");
+      return isNaN(a) ? 0 : a;
+    } catch (_) { return 0; }
+  }
+  function captureTx(scope) {
+    var root = scope || document;
+    var fields = Array.from(root.querySelectorAll("input, select, textarea"));
+    var txId = "";
+    var amount = getQueryAmount();
+    var sys = detectSystem(root);
+    fields.forEach(function (el) {
+      var val = String(el.value || "").trim();
+      if (!val) return;
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "") + " " + (el.getAttribute("aria-label") || "")).toLowerCase();
+      if (el.tagName === "SELECT" || /method|gateway|payment|system|provider|bkash|nagad|rocket|upay/i.test(meta)) {
+        sys = val;
+      } else if (/trx|tx|transaction|id|ref|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        if (!txId) txId = val;
+      } else if (el.type === "number" || /amount|tk|৳|bdt|price|money|deposit/i.test(meta)) {
+        var n = parseFloat(val.replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) amount = n;
+      }
+    });
+    if (!txId) return null;
+    var u = getActiveUser();
+    return {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "user",
+      owner_key: u ? u.id : "user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amount || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+  }
+  function saveTx(tx) {
+    if (!tx || !tx.id) return;
+    var list = readSharedList();
+    list.unshift(tx);
+    writeSharedList(list);
+  }
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function formatDateSafe(val) {
+    if (!val) return "";
+    var d = new Date(val);
+    if (isNaN(d.getTime())) return String(val);
+    return d.toLocaleString();
+  }
+  function statusBadgeHtml(statusRaw) {
+    var st = String(statusRaw || "pending").toLowerCase();
+    var done = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (done) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function getTargetContainer() {
+    return document.getElementById("fcTxMainArea") || document.querySelector("main, .transactions-list, #transactionsList, .tx-list, #txList");
+  }
+  function renderHistory() {
+    var path = (window.location.pathname || "").toLowerCase();
+    var isTxPage = path.indexOf("transaction") !== -1 || Boolean(document.getElementById("fcTxMainArea"));
+    if (!isTxPage) return;
+    var area = getTargetContainer();
+    if (!area) return;
+    var list = readSharedList();
+    if (!list.length) return;
+    area.innerHTML = list.map(function (tx) {
+      var txCode = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var methodVal = escapeHtml(tx.method || "Add Money");
+      var systemVal = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amtVal = Number(tx.amount || 0).toFixed(2);
+      var orderDate = formatDateSafe(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confirmedRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confirmedDate = isDone ? (formatDateSafe(confirmedRaw) || formatDateSafe(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(orderDate) + "</div>" +
+            (confirmedDate ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confirmedDate) + "</div>" : "") +
+          "</div>" +
+          statusBadgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + methodVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + systemVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amtVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + txCode + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  document.addEventListener("submit", function (e) {
+    var tx = captureTx(e.target);
+    if (tx) saveTx(tx);
+  }, true);
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+    if (!btn) return;
+    var lbl = (btn.innerText || btn.value || "").toLowerCase();
+    if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(lbl)) {
+      var tx = captureTx(btn.closest("form, .modal, .card, .box, main") || document);
+      if (tx) saveTx(tx);
+    }
+  }, true);
+  renderHistory();
+  window.addEventListener("DOMContentLoaded", renderHistory);
+  window.addEventListener("load", renderHistory);
+  setTimeout(renderHistory, 300);
+  setTimeout(renderHistory, 900);
+})();
+</script>
+<script id="fcBulletproofTxEngine">
+(function () {
+  var SHARED_KEY = "fc_shared_tx_history_v1";
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim(),
+            balance: Number(u.balance || 0)
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim(),
+              balance: 0
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function readAllTx() {
+    var map = new Map();
+    var keysToCheck = [SHARED_KEY];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/^fc_tx_v2__|^fc_permanent_tx_v1__/i.test(k) && keysToCheck.indexOf(k) === -1) {
+        keysToCheck.push(k);
+      }
+    }
+    keysToCheck.forEach(function (sk) {
+      try {
+        var arr = JSON.parse(localStorage.getItem(sk) || "[]");
+        if (Array.isArray(arr)) {
+          arr.forEach(function (tx) {
+            if (!tx || typeof tx !== "object") return;
+            var id = String(tx.id || tx.tx_id || tx.trx_id || "").trim();
+            var key = id || String(tx.created_at || Math.random());
+            if (!map.has(key)) map.set(key, tx);
+          });
+        }
+      } catch (_) {}
+    });
+    return Array.from(map.values());
+  }
+  function writeAllTx(list) {
+    var map = new Map();
+    (Array.isArray(list) ? list : []).forEach(function (tx) {
+      if (!tx || typeof tx !== "object") return;
+      var id = String(tx.id || tx.tx_id || tx.trx_id || "").trim();
+      var key = id || String(tx.created_at || Math.random());
+      if (!map.has(key)) map.set(key, tx);
+    });
+    var clean = Array.from(map.values());
+    if (!clean.length) return;
+    var encoded = JSON.stringify(clean);
+    try { localStorage.setItem(SHARED_KEY, encoded); } catch (_) {}
+    var u = getActiveUser();
+    if (u && (u.id || u.email)) {
+      var uk = encodeURIComponent(String(u.id || u.email).trim().toLowerCase());
+      try {
+        localStorage.setItem("fc_tx_v2__" + uk, encoded);
+        localStorage.setItem("fc_permanent_tx_v1__" + uk, encoded);
+      } catch (_) {}
+    }
+  }
+  function detectGatewaySystem(scope) {
+    var root = scope || document;
+    var file = (window.location.pathname || "").toLowerCase();
+    if (file.indexOf("bkash") !== -1) return "bKash";
+    if (file.indexOf("nagad") !== -1) return "Nagad";
+    if (file.indexOf("rocket") !== -1) return "Rocket";
+    if (file.indexOf("upay") !== -1) return "Upay";
+    var q = new URLSearchParams(window.location.search || "");
+    var qm = String(q.get("method") || q.get("gateway") || q.get("system") || "").trim();
+    if (qm) return qm;
+    var active = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (active) {
+      var val = active.getAttribute("data-method") || active.getAttribute("data-gateway") || active.value || active.innerText || "";
+      val = String(val).trim().split("\n")[0].trim();
+      if (val) return val;
+    }
+    var bodyTxt = String((document.body && document.body.innerText) || "");
+    var hit = bodyTxt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়)\b/i);
+    return hit ? hit[0] : "bKash / Mobile Banking";
+  }
+  function readAmountVal(scope) {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var qa = parseFloat(q.get("amount") || "0");
+      if (!isNaN(qa) && qa > 0) return qa;
+    } catch (_) {}
+    var root = scope || document;
+    var els = Array.from(root.querySelectorAll("input, [data-amount], [data-price], #payAmount, #amount, .amount, .price"));
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var raw = el.value !== undefined && el.value !== "" ? el.value : (el.getAttribute("data-amount") || el.getAttribute("data-price") || el.innerText || "");
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "")).toLowerCase();
+      if (/amount|tk|৳|bdt|price|pay|deposit/i.test(meta) || el.id === "payAmount") {
+        var n = parseFloat(String(raw).replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) return n;
+      }
+    }
+    return 0;
+  }
+  function readTxIdVal(scope) {
+    var root = scope || document;
+    var inputs = Array.from(root.querySelectorAll("input[type='text'], input:not([type]), input[type='search'], input[type='number'], textarea"));
+    for (var i = 0; i < inputs.length; i++) {
+      var inp = inputs[i];
+      var v = String(inp.value || "").trim();
+      if (!v) continue;
+      var meta = ((inp.id || "") + " " + (inp.name || "") + " " + (inp.placeholder || "") + " " + (inp.getAttribute("aria-label") || "")).toLowerCase();
+      if (/trx|tx|transaction|id|ref|code|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        return v;
+      }
+    }
+    for (var j = 0; j < inputs.length; j++) {
+      var v2 = String(inputs[j].value || "").trim();
+      if (v2 && v2.length >= 4) return v2;
+    }
+    return "";
+  }
+  function captureAndPersist(scope) {
+    var txId = readTxIdVal(scope);
+    if (!txId) return null;
+    var u = getActiveUser();
+    var sys = detectGatewaySystem(scope);
+    var amt = readAmountVal(scope);
+    var txObj = {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "user",
+      owner_key: u ? u.id : "user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amt || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+    var list = readAllTx();
+    list.unshift(txObj);
+    writeAllTx(list);
+    return txObj;
+  }
+  function hookVerifyActions() {
+    if (document.body && document.body.dataset.fcBpHooked === "1") return;
+    if (document.body) document.body.dataset.fcBpHooked = "1";
+    document.addEventListener("submit", function (e) {
+      captureAndPersist(e.target || document);
+    }, true);
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+      if (!btn) return;
+      var txt = (btn.innerText || btn.value || "").toLowerCase();
+      if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(txt)) {
+        captureAndPersist(btn.closest("form, .modal, .card, .box, main") || document);
+      }
+    }, true);
+  }
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function fmtDate(dVal) {
+    if (!dVal) return "";
+    var d = new Date(dVal);
+    return isNaN(d.getTime()) ? String(dVal) : d.toLocaleString();
+  }
+  function badgeHtml(stRaw) {
+    var st = String(stRaw || "pending").toLowerCase();
+    var ok = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (ok) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function renderTxList() {
+    var path = (window.location.pathname || "").toLowerCase();
+    var isTx = path.indexOf("transaction") !== -1 || Boolean(document.getElementById("fcTxMainArea"));
+    if (!isTx) return;
+    var area = document.getElementById("fcTxMainArea") || document.querySelector("main");
+    if (!area) return;
+    var list = readAllTx();
+    if (!list.length) return;
+    area.innerHTML = list.map(function (tx) {
+      var code = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var method = escapeHtml(tx.method || "Add Money");
+      var sys = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amt = Number(tx.amount || 0).toFixed(2);
+      var dt = fmtDate(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confDt = isDone ? (fmtDate(confRaw) || fmtDate(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(dt) + "</div>" +
+            (confDt ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confDt) + "</div>" : "") +
+          "</div>" +
+          badgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + method + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + sys + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amt + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + code + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  hookVerifyActions();
+  renderTxList();
+  window.addEventListener("DOMContentLoaded", function () { hookVerifyActions(); renderTxList(); });
+  window.addEventListener("load", function () { hookVerifyActions(); renderTxList(); });
+  setTimeout(renderTxList, 250);
+  setTimeout(renderTxList, 800);
+})();
+</script>
+<script id="fcGatewayToMyTxSync">
+(function () {
+  var SHARED_KEY = "fc_shared_tx_history_v1";
+  function detectSys() {
+    var p = (window.location.pathname || "").toLowerCase();
+    if (p.indexOf("bkash") !== -1) return "bKash";
+    if (p.indexOf("nagad") !== -1) return "Nagad";
+    if (p.indexOf("rocket") !== -1) return "Rocket";
+    if (p.indexOf("upay") !== -1) return "Upay";
+    return "bKash / Mobile Banking";
+  }
+  function getAmt() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var a = parseFloat(q.get("amount") || "0");
+      if (!isNaN(a) && a > 0) return a;
+    } catch (_) {}
+    var el = document.getElementById("payAmount") || document.querySelector("[data-amount], #amount, .amount");
+    if (el) {
+      var raw = el.value !== undefined && el.value !== "" ? el.value : (el.getAttribute("data-amount") || el.innerText || "");
+      var n = parseFloat(String(raw).replace(/[^0-9.]/g, ""));
+      if (!isNaN(n) && n > 0) return n;
+    }
+    return 0;
+  }
+  function getActiveUsr() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) return u;
+      }
+    } catch (_) {}
+    return null;
+  }
+  function pushToShared(trxId, amtVal, sysVal) {
+    var cleanId = String(trxId || "").trim();
+    if (!cleanId) return;
+    var u = getActiveUsr();
+    var item = {
+      id: cleanId,
+      tx_id: cleanId,
+      trx_id: cleanId,
+      user_id: u ? String(u.id || u.email).toLowerCase() : "user",
+      owner_key: u ? String(u.id || u.email).toLowerCase() : "user",
+      user_email: u ? String(u.email || "").toLowerCase() : "",
+      method: "Add Money",
+      system: sysVal || detectSys(),
+      platform: sysVal || detectSys(),
+      amount: Number(amtVal || getAmt() || 0),
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+    var map = new Map();
+    map.set(cleanId, item);
+    try {
+      var prev = JSON.parse(localStorage.getItem(SHARED_KEY) || "[]");
+      if (Array.isArray(prev)) {
+        prev.forEach(function (x) {
+          if (!x) return;
+          var k = String(x.id || x.tx_id || x.trx_id || x.created_at || "");
+          if (k && !map.has(k)) map.set(k, x);
+        });
+      }
+    } catch (_) {}
+    var merged = Array.from(map.values());
+    var encoded = JSON.stringify(merged);
+    try { localStorage.setItem(SHARED_KEY, encoded); } catch (_) {}
+    if (u && (u.id || u.email)) {
+      var uk = encodeURIComponent(String(u.id || u.email).trim().toLowerCase());
+      try {
+        localStorage.setItem("fc_tx_v2__" + uk, encoded);
+        localStorage.setItem("fc_permanent_tx_v1__" + uk, encoded);
+      } catch (_) {}
+    }
+  }
+  function bindVerifyBtn() {
+    var inp = document.getElementById("transactionId");
+    var btn = document.getElementById("verifyBtn");
+    if (btn && !btn.dataset.fcSyncBound) {
+      btn.dataset.fcSyncBound = "1";
+      btn.addEventListener("click", function () {
+        var val = inp ? String(inp.value || "").trim() : "";
+        if (val) pushToShared(val, getAmt(), detectSys());
+      }, true);
+    }
+  }
+  bindVerifyBtn();
+  window.addEventListener("DOMContentLoaded", bindVerifyBtn);
+  window.addEventListener("load", bindVerifyBtn);
+})();
+</script>
+</body>
+</html>

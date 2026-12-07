@@ -1,0 +1,8 @@
+{
+  "appId": "com.fctopup.app",
+  "appName": "FC Top Up",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

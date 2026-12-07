@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>My Codes | FC Top Up</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.codes-page{
+  min-height:calc(100vh - 128px);
+  padding:18px 16px 105px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.9),transparent 38%),
+    linear-gradient(180deg,#f2f6ff 0%,#f6f9ff 100%);
+}
+
+.codes-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:16px;
+}
+
+.codes-title{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-width:0;
+}
+
+.codes-title-icon{
+  width:76px;
+  height:76px;
+  flex:0 0 76px;
+  display:grid;
+  place-items:center;
+  border-radius:22px;
+  background:linear-gradient(145deg,#ffffff 0%,#f8faff 72%,#eef3fa 100%);
+  border:1px solid #dfe5ed;
+  box-shadow:
+    0 5px 14px rgba(31,54,91,.09),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+.codes-title-icon svg{
+  width:35px;
+  height:35px;
+  fill:none;
+  stroke:#182230;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.codes-heading{
+  margin:0;
+  color:#111827;
+  font-size:28px;
+  line-height:1.05;
+  font-weight:800;
+  letter-spacing:-.7px;
+  white-space:nowrap;
+}
+
+.redeem-code{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  flex:0 0 auto;
+  height:48px;
+  padding:0 20px;
+  border-radius:25px;
+  background:
+    linear-gradient(135deg,#2d7cf0 0%,#1768df 52%,#105bd0 100%);
+  color:#fff;
+  text-decoration:none;
+  font-size:15px;
+  font-weight:800;
+  white-space:nowrap;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:
+    0 9px 22px rgba(22,101,220,.22),
+    0 1px 0 rgba(255,255,255,.35) inset,
+    0 -1px 0 rgba(0,55,145,.16) inset;
+}
+
+.redeem-code svg{
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:#fff;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.codes-empty{
+  min-height:280px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:
+    linear-gradient(145deg,#ffffff 0%,#ffffff 72%,#fbfcff 100%);
+  border:1px solid #dfe5ed;
+  border-radius:32px;
+  padding:28px 18px;
+  box-shadow:
+    0 8px 28px rgba(37,63,104,.075),
+    inset 0 1px 0 rgba(255,255,255,.98);
+}
+
+.codes-empty p{
+  margin:0 0 25px;
+  color:#374151;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:24px;
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.25px;
+}
+
+.order-now{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:48px;
+  min-width:230px;
+  padding:0 30px;
+  border-radius:25px;
+  background:
+    linear-gradient(135deg,#2d7cf0 0%,#1768df 52%,#105bd0 100%);
+  color:#fff;
+  text-decoration:none;
+  font-size:15px;
+  font-weight:850;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:
+    0 9px 22px rgba(22,101,220,.20),
+    0 1px 0 rgba(255,255,255,.35) inset,
+    0 -1px 0 rgba(0,55,145,.16) inset;
+}
+
+@media(max-width:700px){
+  .codes-page{
+    padding:17px 16px 105px;
+  }
+
+  .codes-top{
+    gap:10px;
+    margin-bottom:15px;
+  }
+
+  .codes-title{
+    gap:11px;
+  }
+
+  .codes-title-icon{
+    width:68px;
+    height:68px;
+    flex-basis:68px;
+    border-radius:20px;
+  }
+
+  .codes-title-icon svg{
+    width:32px;
+    height:32px;
+  }
+
+  .codes-heading{
+    font-size:26px;
+  }
+
+  .redeem-code{
+    height:46px;
+    padding:0 17px;
+    gap:6px;
+    font-size:14px;
+  }
+
+  .redeem-code svg{
+    width:19px;
+    height:19px;
+  }
+
+  .codes-empty{
+    min-height:280px;
+    border-radius:31px;
+    padding:26px 15px;
+  }
+
+  .codes-empty p{
+    font-size:23px;
+    margin-bottom:24px;
+  }
+
+  .order-now{
+    min-width:225px;
+    height:46px;
+    padding:0 28px;
+    font-size:15px;
+  }
+}
+
+@media(max-width:520px){
+  .codes-top{
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .codes-title{
+    flex:1 1 100%;
+  }
+  .redeem-code{
+    height:36px;
+    padding:0 12px;
+    gap:5px;
+    font-size:12px;
+    border-radius:18px;
+  }
+  .redeem-code svg{
+    width:15px;
+    height:15px;
+  }
+  .codes-title-icon{
+    width:62px;
+    height:62px;
+    flex-basis:62px;
+    border-radius:18px;
+  }
+
+  .codes-title-icon svg{
+    width:29px;
+    height:29px;
+  }
+
+  .codes-heading{
+    font-size:24px;
+  }
+
+  .redeem-code{
+    height:44px;
+    padding:0 14px;
+    font-size:13px;
+  }
+
+  .redeem-code svg{
+    width:18px;
+    height:18px;
+  }
+
+  .codes-empty{
+    min-height:275px;
+  }
+
+  .codes-empty p{
+    font-size:22px;
+  }
+
+  .order-now{
+    min-width:210px;
+    height:45px;
+    font-size:14px;
+  }
+}
+
+html.dark-mode .codes-page{
+  background:#08110d;
+}
+
+html.dark-mode .codes-title-icon,
+html.dark-mode .codes-empty{
+  background:#101b16;
+  border-color:#203128;
+}
+
+html.dark-mode .codes-heading{
+  color:#f3f7f4;
+}
+
+html.dark-mode .codes-title-icon svg{
+  stroke:#f3f7f4;
+}
+
+html.dark-mode .codes-empty p{
+  color:#d8e0db;
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html#home">
+    <img src="assets/prime-top-up-logo.png" alt="FC Top Up" class="prime-logo">
+  </a>
+
+  <div class="auth-actions">
+    <a class="login" href="login.html" id="loginButton">Login</a>
+
+    <div class="logged-user" id="loggedUser" hidden>
+      <button class="balance-box" id="balanceButton" type="button" aria-label="Wallet Balance">
+        <span class="balance-icon">৳</span>
+        <span class="balance-info">
+          <small>Balance</small>
+          <b id="headerBalance">৳ 0</b>
+        </span>
+      </button>
+
+      <button class="profile-box" id="profileButton" type="button" aria-label="Profile">
+        <img id="headerAvatar" src="" alt="Profile" hidden>
+        <span class="profile-fallback" id="profileFallback">♙</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap codes-page">
+
+  <div class="codes-top">
+    <div class="codes-title">
+      <div class="codes-title-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="3.5" width="16" height="17" rx="2.5"/>
+          <path d="M8 8h8M8 12h5M8 16h8"/>
+        </svg>
+      </div>
+
+      <h1 class="codes-heading">My Codes</h1>
+    </div>
+
+    <a
+      class="redeem-code"
+      href="https://shop.garena.my/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Redeem Code"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 19 19 5"/>
+        <path d="M9 5h10v10"/>
+      </svg>
+      Redeem Code
+    </a>
+  </div>
+
+  <section class="codes-empty" aria-live="polite">
+    <p>No code data found !</p>
+
+    <a class="order-now" href="index.html#ff">
+      ORDER NOW
+    </a>
+  </section>
+
+</main>
+
+<nav class="bottom-nav logged-in" id="bottomNav">
+
+  <a href="index.html#home">
+    <span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+      </svg>
+    </span>
+    Home
+  </a>
+
+  <a href="my-orders.html" data-member-nav="orders">
+    <span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 3.5h12v17l-6-3.8-6 3.8z"/>
+      </svg>
+    </span>
+    My Orders
+  </a>
+
+  <a href="add-money.html" class="add-money-nav">
+    <span class="add-money-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+    </span>
+    Add Money
+  </a>
+
+  <a class="active" href="my-codes.html" data-member-nav="codes">
+    <span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="4.25" width="20" height="15.5" rx="4.2"/>
+        <path d="M6.5 8.75h9M6.5 13h5"/>
+        <circle cx="16.5" cy="13" r="0.8" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+    My Codes
+  </a>
+
+  <a href="my-account.html" data-member-nav="account">
+    <span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
+      </svg>
+    </span>
+    My Account
+  </a>
+
+</nav>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const loginButton = document.getElementById("loginButton");
+const loggedUser = document.getElementById("loggedUser");
+const headerBalance = document.getElementById("headerBalance");
+const headerAvatar = document.getElementById("headerAvatar");
+const profileFallback = document.getElementById("profileFallback");
+
+function showUser(user){
+  if (!user) {
+    if (loginButton) loginButton.hidden = false;
+    if (loggedUser) loggedUser.hidden = true;
+    return;
+  }
+
+  if (loginButton) loginButton.hidden = true;
+  if (loggedUser) loggedUser.hidden = false;
+
+  const avatar =
+    user.user_metadata?.avatar_url ||
+    user.user_metadata?.picture ||
+    "";
+
+  const name =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    user.email ||
+    "User";
+
+  if (headerAvatar && profileFallback) {
+    if (avatar) {
+      headerAvatar.src = avatar;
+      headerAvatar.hidden = false;
+      profileFallback.hidden = true;
+    } else {
+      headerAvatar.hidden = true;
+      profileFallback.hidden = false;
+      profileFallback.textContent =
+        name.trim().charAt(0).toUpperCase() || "U";
+    }
+  }
+}
+
+async function loadUser(){
+  const { data } = await supabase.auth.getSession();
+  showUser(data.session?.user || null);
+}
+
+loadUser();
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  showUser(session?.user || null);
+});
+</script>
+
+<!-- BLUR_NAV_TRANSITION_V1 -->
+<!-- BLUR_NAV_TRANSITION_V1 -->
+<script>(function(){const el=document.createElement("div");el.className="page-blur-transition";el.setAttribute("aria-hidden","true");el.innerHTML="<div class=\"page-blur-spinner\"></div>";function mount(){if(document.body&&!document.querySelector(".page-blur-transition"))document.body.appendChild(el);}function show(){mount();el.classList.add("is-active");}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}window.addEventListener("pageshow",function(){el.classList.remove("is-active");});window.addEventListener("beforeunload",function(){show();});document.addEventListener("click",function(e){const a=e.target.closest("a[href]");if(!a)return;const h=(a.getAttribute("href")||"").trim();if(!h||h.startsWith("#")||h.startsWith("javascript:")||a.target==="_blank")return;show();},true);})();</script>
+<!-- /BLUR_NAV_TRANSITION_V1 -->
+
+<script type="module">
+  function saveInstantOrderDraft(patch) {
+    let cur = {};
+    try { cur = JSON.parse(localStorage.getItem("fc_instant_order_draft") || "{}"); } catch (_) {}
+    const next = Object.assign({}, cur, patch, { updatedAt: Date.now() });
+    localStorage.setItem("fc_instant_order_draft", JSON.stringify(next));
+  }
+
+  function extractPackageAndUid() {
+    const uidInput = document.querySelector('input[name*="uid" i], input[id*="uid" i], input[placeholder*="uid" i], input[placeholder*="player" i], input[type="tel"], input[type="number"]');
+    const uidVal = uidInput ? String(uidInput.value || "").trim() : "";
+
+    const activePkg = document.querySelector('.active, .selected, [aria-checked="true"], [data-selected="true"], [class*="active"], [class*="selected"]');
+    let pkgName = "";
+    let pkgPrice = "";
+
+    if (activePkg) {
+      const txt = (activePkg.innerText || "").trim();
+      const priceMatch = txt.match(/(?:৳|BDT|Tk)?\s*(\d+(?:\.\d{1,2})?)/i);
+      if (priceMatch) pkgPrice = priceMatch[1];
+      const lines = txt.split("\n").map((s) => s.trim()).filter(Boolean);
+      pkgName = lines.find((l) => !/^(৳|BDT|\d+(?:\.\d+)?)$/i.test(l)) || lines[0] || "";
+    }
+
+    if (!pkgPrice) {
+      const amtEl = document.querySelector("[data-amount], [data-price], #totalPrice, #amount, .total-price, .price");
+      if (amtEl) {
+        const raw = amtEl.getAttribute("data-amount") || amtEl.getAttribute("data-price") || amtEl.textContent || "";
+        const m = String(raw).match(/(\d+(?:\.\d{1,2})?)/);
+        if (m) pkgPrice = m[1];
+      }
+    }
+
+    if (!pkgName) {
+      const pkgEl = document.querySelector("[data-package], #packageName, .package-name");
+      if (pkgEl) pkgName = (pkgEl.getAttribute("data-package") || pkgEl.textContent || "").trim();
+    }
+
+    if (uidVal || pkgName || pkgPrice) {
+      saveInstantOrderDraft({
+        player_id: uidVal || undefined,
+        package_name: pkgName || undefined,
+        amount: pkgPrice ? parseFloat(pkgPrice) : undefined
+      });
+    }
+  }
+
+  document.addEventListener("input", extractPackageAndUid, true);
+  document.addEventListener("change", extractPackageAndUid, true);
+  document.addEventListener("click", function (e) {
+    extractPackageAndUid();
+    const btn = e.target.closest("button, a, div");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim().toLowerCase();
+    if (t.includes("instant") || t.includes("buy now") || t.includes("buy")) {
+      extractPackageAndUid();
+    }
+  }, true);
+</script>
+<script src="fc-auth-orders.js"></script>
+
+
+
+
+
+
+
+<script id="fcPermanentTxEngine">
+(function () {
+  var BACKUP_PREFIX = "fc_permanent_tx_v1__";
+  function getSb() {
+    return window.supabaseClient || window.supabase || window._supabase || null;
+  }
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim()
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim()
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function userKeys(u) {
+    if (!u) return ["default_user"];
+    var list = [];
+    if (u.id) list.push(encodeURIComponent(String(u.id).trim().toLowerCase()));
+    if (u.email && u.email !== u.id) list.push(encodeURIComponent(String(u.email).trim().toLowerCase()));
+    return list.length ? list : ["default_user"];
+  }
+  function isMine(tx, u) {
+    if (!tx || typeof tx !== "object") return false;
+    if (!u) return true;
+    var uid = String(u.id || "").trim().toLowerCase();
+    var em = String(u.email || "").trim().toLowerCase();
+    var tUid = String(tx.user_id || tx.uid || "").trim().toLowerCase();
+    var tOwn = String(tx.owner_key || tx.owner || "").trim().toLowerCase();
+    var tEm = String(tx.user_email || tx.email || "").trim().toLowerCase();
+    if (!tUid && !tOwn && !tEm) return true;
+    return Boolean((uid && (tUid === uid || tOwn === uid)) || (em && (tEm === em || tOwn === em)));
+  }
+  function readStoredTx(u) {
+    var map = new Map();
+    var keys = userKeys(u);
+    var storageNames = [];
+    keys.forEach(function (k) {
+      storageNames.push("fc_tx_v2__" + k);
+      storageNames.push(BACKUP_PREFIX + k);
+    });
+    storageNames.push(BACKUP_PREFIX + "default_user");
+    storageNames.forEach(function (sk) {
+      try {
+        var arr = JSON.parse(localStorage.getItem(sk) || "[]");
+        if (Array.isArray(arr)) {
+          arr.forEach(function (item) {
+            if (!item || !isMine(item, u)) return;
+            var uniq = String(item.id || item.tx_id || item.trx_id || item.created_at || "");
+            if (!uniq) uniq = "tx_" + Math.random();
+            if (!map.has(uniq)) map.set(uniq, item);
+          });
+        }
+      } catch (_) {}
+    });
+    return Array.from(map.values());
+  }
+  function writeStoredTx(u, items) {
+    var keys = userKeys(u);
+    var map = new Map();
+    (Array.isArray(items) ? items : []).forEach(function (item) {
+      if (!item || !isMine(item, u)) return;
+      var uniq = String(item.id || item.tx_id || item.trx_id || item.created_at || "");
+      if (!uniq) uniq = "tx_" + Math.random();
+      if (!map.has(uniq)) map.set(uniq, item);
+    });
+    var clean = Array.from(map.values());
+    keys.forEach(function (k) {
+      try {
+        localStorage.setItem("fc_tx_v2__" + k, JSON.stringify(clean));
+        localStorage.setItem(BACKUP_PREFIX + k, JSON.stringify(clean));
+      } catch (_) {}
+    });
+    try { localStorage.setItem(BACKUP_PREFIX + "default_user", JSON.stringify(clean)); } catch (_) {}
+  }
+  function detectSystem(scope) {
+    var root = scope || document;
+    var q = new URLSearchParams(window.location.search || "");
+    var qSys = String(q.get("method") || q.get("gateway") || q.get("system") || q.get("provider") || "").trim();
+    if (qSys) return qSys;
+    var activeEl = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (activeEl) {
+      var m = activeEl.getAttribute("data-method") || activeEl.getAttribute("data-gateway") || activeEl.value || activeEl.innerText || "";
+      m = String(m).trim().split("\n")[0].trim();
+      if (m) return m;
+    }
+    var txt = String((root.body && root.body.innerText) || root.innerText || "");
+    var match = txt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়|CellFin|Tap|SureCash)\b/i);
+    return match ? match[0] : "bKash / Mobile Banking";
+  }
+  function getQueryAmount() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var a = parseFloat(q.get("amount") || "0");
+      return isNaN(a) ? 0 : a;
+    } catch (_) { return 0; }
+  }
+  function extractTxFromPage(scope) {
+    var u = getActiveUser();
+    var root = scope || document;
+    var inputs = Array.from(root.querySelectorAll("input, select, textarea"));
+    var txId = "";
+    var amount = getQueryAmount();
+    var sys = detectSystem(root);
+    inputs.forEach(function (el) {
+      var val = String(el.value || "").trim();
+      if (!val) return;
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "") + " " + (el.getAttribute("aria-label") || "")).toLowerCase();
+      if (el.tagName === "SELECT" || /method|gateway|payment|system|provider|bkash|nagad|rocket|upay/i.test(meta)) {
+        sys = val;
+      } else if (/trx|tx|transaction|id|ref|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        if (!txId) txId = val;
+      } else if (el.type === "number" || /amount|tk|৳|bdt|price|money|deposit/i.test(meta)) {
+        var n = parseFloat(val.replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) amount = n;
+      }
+    });
+    if (!txId) return null;
+    return {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "default_user",
+      owner_key: u ? u.id : "default_user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amount || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+  }
+  async function saveTxPermanent(tx) {
+    if (!tx || !tx.id) return;
+    var u = getActiveUser();
+    if (u) {
+      tx.user_id = u.id;
+      tx.owner_key = u.id;
+      tx.user_email = u.email;
+    }
+    var existing = readStoredTx(u);
+    existing.unshift(tx);
+    writeStoredTx(u, existing);
+    var sb = getSb();
+    if (sb && typeof sb.from === "function" && u && u.id && u.id !== "default_user") {
+      try {
+        await sb.from("transactions").upsert({
+          id: tx.id,
+          user_id: u.id,
+          method: tx.method || "Add Money",
+          system: tx.system || "bKash / Mobile Banking",
+          amount: tx.amount || 0,
+          status: tx.status || "pending",
+          created_at: tx.created_at
+        }, { onConflict: "id" });
+      } catch (_) {}
+    }
+  }
+  function bindCaptureListeners() {
+    if (document.body && document.body.dataset.fcPermBound === "1") return;
+    if (document.body) document.body.dataset.fcPermBound = "1";
+    document.addEventListener("submit", function (e) {
+      var tx = extractTxFromPage(e.target);
+      if (tx) saveTxPermanent(tx);
+    }, true);
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+      if (!btn) return;
+      var lbl = (btn.innerText || btn.value || "").toLowerCase();
+      if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(lbl)) {
+        var tx = extractTxFromPage(btn.closest("form, .modal, .card, .box, main") || document);
+        if (tx) saveTxPermanent(tx);
+      }
+    }, true);
+  }
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function formatDateSafe(val) {
+    if (!val) return "";
+    var d = new Date(val);
+    if (isNaN(d.getTime())) return String(val);
+    return d.toLocaleString();
+  }
+  function statusBadgeHtml(statusRaw) {
+    var st = String(statusRaw || "pending").toLowerCase();
+    var done = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (done) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;box-shadow:0 1px 4px rgba(21,128,61,.12);white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;box-shadow:0 1px 4px rgba(180,83,9,.12);white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function renderCardsNow() {
+    var area = document.getElementById("fcTxMainArea");
+    if (!area) return;
+    var u = getActiveUser();
+    var list = readStoredTx(u);
+    if (!list.length) {
+      area.innerHTML = "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:34px 20px;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.06);\"><div style=\"font-size:17px;font-weight:700;color:#0f172a;margin-bottom:6px;\">No data found</div><div style=\"font-size:13px;color:#64748b;\">এই অ্যাকাউন্টে এখনো কোনো ট্রানজেকশন হিস্টোরি নেই।</div></div>";
+      return;
+    }
+    area.innerHTML = list.map(function (tx) {
+      var txCode = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var methodVal = escapeHtml(tx.method || "Add Money");
+      var systemVal = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amtVal = Number(tx.amount || 0).toFixed(2);
+      var orderDate = formatDateSafe(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confirmedRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confirmedDate = isDone ? (formatDateSafe(confirmedRaw) || formatDateSafe(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07),inset 0 1px 0 rgba(255,255,255,.9);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(orderDate) + "</div>" +
+            (confirmedDate ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confirmedDate) + "</div>" : "") +
+          "</div>" +
+          statusBadgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + methodVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + systemVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amtVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + txCode + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  async function syncAndRender() {
+    bindCaptureListeners();
+    renderCardsNow();
+    var area = document.getElementById("fcTxMainArea");
+    if (!area) return;
+    var u = getActiveUser();
+    var sb = getSb();
+    if (sb && typeof sb.from === "function" && u && u.id && u.id !== "default_user") {
+      try {
+        var r = await sb.from("transactions").select("*").eq("user_id", u.id).order("created_at", { ascending: false });
+        if (r && Array.isArray(r.data) && r.data.length) {
+          var localList = readStoredTx(u);
+          writeStoredTx(u, r.data.concat(localList));
+          renderCardsNow();
+        }
+      } catch (_) {}
+    }
+  }
+  syncAndRender();
+  window.addEventListener("DOMContentLoaded", syncAndRender);
+  window.addEventListener("load", syncAndRender);
+  setTimeout(renderCardsNow, 250);
+  setTimeout(renderCardsNow, 800);
+})();
+</script>
+<script id="fcSharedTxHistoryFix">
+(function () {
+  var SHARED_KEY = "fc_shared_tx_history_v1";
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim(),
+            balance: Number(u.balance || 0)
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim(),
+              balance: 0
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function readSharedList() {
+    var map = new Map();
+    try {
+      var arr = JSON.parse(localStorage.getItem(SHARED_KEY) || "[]");
+      if (Array.isArray(arr)) {
+        arr.forEach(function (item) {
+          if (!item || typeof item !== "object") return;
+          var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+          if (!map.has(key)) map.set(key, item);
+        });
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/^fc_tx_v2__|^fc_permanent_tx_v1__/i.test(k)) {
+        try {
+          var extra = JSON.parse(localStorage.getItem(k) || "[]");
+          if (Array.isArray(extra)) {
+            extra.forEach(function (item) {
+              if (!item || typeof item !== "object") return;
+              var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+              if (!map.has(key)) map.set(key, item);
+            });
+          }
+        } catch (_) {}
+      }
+    }
+    return Array.from(map.values());
+  }
+  function writeSharedList(list) {
+    var map = new Map();
+    (Array.isArray(list) ? list : []).forEach(function (item) {
+      if (!item || typeof item !== "object") return;
+      var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+      if (!map.has(key)) map.set(key, item);
+    });
+    var clean = Array.from(map.values());
+    try { localStorage.setItem(SHARED_KEY, JSON.stringify(clean)); } catch (_) {}
+    var u = getActiveUser();
+    if (u && (u.id || u.email)) {
+      var uidKey = encodeURIComponent(String(u.id || u.email).trim().toLowerCase());
+      try {
+        localStorage.setItem("fc_tx_v2__" + uidKey, JSON.stringify(clean));
+        localStorage.setItem("fc_permanent_tx_v1__" + uidKey, JSON.stringify(clean));
+      } catch (_) {}
+    }
+  }
+  function detectSystem(scope) {
+    var root = scope || document;
+    var q = new URLSearchParams(window.location.search || "");
+    var qSys = String(q.get("method") || q.get("gateway") || q.get("system") || q.get("provider") || "").trim();
+    if (qSys) return qSys;
+    var sel = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (sel) {
+      var m = sel.getAttribute("data-method") || sel.getAttribute("data-gateway") || sel.value || sel.innerText || "";
+      m = String(m).trim().split("\n")[0].trim();
+      if (m) return m;
+    }
+    var txt = String((root.body && root.body.innerText) || root.innerText || "");
+    var match = txt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়|CellFin|Tap|SureCash)\b/i);
+    return match ? match[0] : "bKash / Mobile Banking";
+  }
+  function getQueryAmount() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var a = parseFloat(q.get("amount") || "0");
+      return isNaN(a) ? 0 : a;
+    } catch (_) { return 0; }
+  }
+  function captureTx(scope) {
+    var root = scope || document;
+    var fields = Array.from(root.querySelectorAll("input, select, textarea"));
+    var txId = "";
+    var amount = getQueryAmount();
+    var sys = detectSystem(root);
+    fields.forEach(function (el) {
+      var val = String(el.value || "").trim();
+      if (!val) return;
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "") + " " + (el.getAttribute("aria-label") || "")).toLowerCase();
+      if (el.tagName === "SELECT" || /method|gateway|payment|system|provider|bkash|nagad|rocket|upay/i.test(meta)) {
+        sys = val;
+      } else if (/trx|tx|transaction|id|ref|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        if (!txId) txId = val;
+      } else if (el.type === "number" || /amount|tk|৳|bdt|price|money|deposit/i.test(meta)) {
+        var n = parseFloat(val.replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) amount = n;
+      }
+    });
+    if (!txId) return null;
+    var u = getActiveUser();
+    return {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "user",
+      owner_key: u ? u.id : "user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amount || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+  }
+  function saveTx(tx) {
+    if (!tx || !tx.id) return;
+    var list = readSharedList();
+    list.unshift(tx);
+    writeSharedList(list);
+  }
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function formatDateSafe(val) {
+    if (!val) return "";
+    var d = new Date(val);
+    if (isNaN(d.getTime())) return String(val);
+    return d.toLocaleString();
+  }
+  function statusBadgeHtml(statusRaw) {
+    var st = String(statusRaw || "pending").toLowerCase();
+    var done = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (done) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function getTargetContainer() {
+    return document.getElementById("fcTxMainArea") || document.querySelector("main, .transactions-list, #transactionsList, .tx-list, #txList");
+  }
+  function renderHistory() {
+    var path = (window.location.pathname || "").toLowerCase();
+    var isTxPage = path.indexOf("transaction") !== -1 || Boolean(document.getElementById("fcTxMainArea"));
+    if (!isTxPage) return;
+    var area = getTargetContainer();
+    if (!area) return;
+    var list = readSharedList();
+    if (!list.length) return;
+    area.innerHTML = list.map(function (tx) {
+      var txCode = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var methodVal = escapeHtml(tx.method || "Add Money");
+      var systemVal = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amtVal = Number(tx.amount || 0).toFixed(2);
+      var orderDate = formatDateSafe(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confirmedRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confirmedDate = isDone ? (formatDateSafe(confirmedRaw) || formatDateSafe(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(orderDate) + "</div>" +
+            (confirmedDate ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confirmedDate) + "</div>" : "") +
+          "</div>" +
+          statusBadgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + methodVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + systemVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amtVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + txCode + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  document.addEventListener("submit", function (e) {
+    var tx = captureTx(e.target);
+    if (tx) saveTx(tx);
+  }, true);
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+    if (!btn) return;
+    var lbl = (btn.innerText || btn.value || "").toLowerCase();
+    if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(lbl)) {
+      var tx = captureTx(btn.closest("form, .modal, .card, .box, main") || document);
+      if (tx) saveTx(tx);
+    }
+  }, true);
+  renderHistory();
+  window.addEventListener("DOMContentLoaded", renderHistory);
+  window.addEventListener("load", renderHistory);
+  setTimeout(renderHistory, 300);
+  setTimeout(renderHistory, 900);
+})();
+</script>
+<script id="fcBulletproofTxEngine">
+(function () {
+  var SHARED_KEY = "fc_shared_tx_history_v1";
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim(),
+            balance: Number(u.balance || 0)
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim(),
+              balance: 0
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function readAllTx() {
+    var map = new Map();
+    var keysToCheck = [SHARED_KEY];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/^fc_tx_v2__|^fc_permanent_tx_v1__/i.test(k) && keysToCheck.indexOf(k) === -1) {
+        keysToCheck.push(k);
+      }
+    }
+    keysToCheck.forEach(function (sk) {
+      try {
+        var arr = JSON.parse(localStorage.getItem(sk) || "[]");
+        if (Array.isArray(arr)) {
+          arr.forEach(function (tx) {
+            if (!tx || typeof tx !== "object") return;
+            var id = String(tx.id || tx.tx_id || tx.trx_id || "").trim();
+            var key = id || String(tx.created_at || Math.random());
+            if (!map.has(key)) map.set(key, tx);
+          });
+        }
+      } catch (_) {}
+    });
+    return Array.from(map.values());
+  }
+  function writeAllTx(list) {
+    var map = new Map();
+    (Array.isArray(list) ? list : []).forEach(function (tx) {
+      if (!tx || typeof tx !== "object") return;
+      var id = String(tx.id || tx.tx_id || tx.trx_id || "").trim();
+      var key = id || String(tx.created_at || Math.random());
+      if (!map.has(key)) map.set(key, tx);
+    });
+    var clean = Array.from(map.values());
+    if (!clean.length) return;
+    var encoded = JSON.stringify(clean);
+    try { localStorage.setItem(SHARED_KEY, encoded); } catch (_) {}
+    var u = getActiveUser();
+    if (u && (u.id || u.email)) {
+      var uk = encodeURIComponent(String(u.id || u.email).trim().toLowerCase());
+      try {
+        localStorage.setItem("fc_tx_v2__" + uk, encoded);
+        localStorage.setItem("fc_permanent_tx_v1__" + uk, encoded);
+      } catch (_) {}
+    }
+  }
+  function detectGatewaySystem(scope) {
+    var root = scope || document;
+    var file = (window.location.pathname || "").toLowerCase();
+    if (file.indexOf("bkash") !== -1) return "bKash";
+    if (file.indexOf("nagad") !== -1) return "Nagad";
+    if (file.indexOf("rocket") !== -1) return "Rocket";
+    if (file.indexOf("upay") !== -1) return "Upay";
+    var q = new URLSearchParams(window.location.search || "");
+    var qm = String(q.get("method") || q.get("gateway") || q.get("system") || "").trim();
+    if (qm) return qm;
+    var active = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (active) {
+      var val = active.getAttribute("data-method") || active.getAttribute("data-gateway") || active.value || active.innerText || "";
+      val = String(val).trim().split("\n")[0].trim();
+      if (val) return val;
+    }
+    var bodyTxt = String((document.body && document.body.innerText) || "");
+    var hit = bodyTxt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়)\b/i);
+    return hit ? hit[0] : "bKash / Mobile Banking";
+  }
+  function readAmountVal(scope) {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var qa = parseFloat(q.get("amount") || "0");
+      if (!isNaN(qa) && qa > 0) return qa;
+    } catch (_) {}
+    var root = scope || document;
+    var els = Array.from(root.querySelectorAll("input, [data-amount], [data-price], #payAmount, #amount, .amount, .price"));
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var raw = el.value !== undefined && el.value !== "" ? el.value : (el.getAttribute("data-amount") || el.getAttribute("data-price") || el.innerText || "");
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "")).toLowerCase();
+      if (/amount|tk|৳|bdt|price|pay|deposit/i.test(meta) || el.id === "payAmount") {
+        var n = parseFloat(String(raw).replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) return n;
+      }
+    }
+    return 0;
+  }
+  function readTxIdVal(scope) {
+    var root = scope || document;
+    var inputs = Array.from(root.querySelectorAll("input[type='text'], input:not([type]), input[type='search'], input[type='number'], textarea"));
+    for (var i = 0; i < inputs.length; i++) {
+      var inp = inputs[i];
+      var v = String(inp.value || "").trim();
+      if (!v) continue;
+      var meta = ((inp.id || "") + " " + (inp.name || "") + " " + (inp.placeholder || "") + " " + (inp.getAttribute("aria-label") || "")).toLowerCase();
+      if (/trx|tx|transaction|id|ref|code|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        return v;
+      }
+    }
+    for (var j = 0; j < inputs.length; j++) {
+      var v2 = String(inputs[j].value || "").trim();
+      if (v2 && v2.length >= 4) return v2;
+    }
+    return "";
+  }
+  function captureAndPersist(scope) {
+    var txId = readTxIdVal(scope);
+    if (!txId) return null;
+    var u = getActiveUser();
+    var sys = detectGatewaySystem(scope);
+    var amt = readAmountVal(scope);
+    var txObj = {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "user",
+      owner_key: u ? u.id : "user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amt || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+    var list = readAllTx();
+    list.unshift(txObj);
+    writeAllTx(list);
+    return txObj;
+  }
+  function hookVerifyActions() {
+    if (document.body && document.body.dataset.fcBpHooked === "1") return;
+    if (document.body) document.body.dataset.fcBpHooked = "1";
+    document.addEventListener("submit", function (e) {
+      captureAndPersist(e.target || document);
+    }, true);
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+      if (!btn) return;
+      var txt = (btn.innerText || btn.value || "").toLowerCase();
+      if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(txt)) {
+        captureAndPersist(btn.closest("form, .modal, .card, .box, main") || document);
+      }
+    }, true);
+  }
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function fmtDate(dVal) {
+    if (!dVal) return "";
+    var d = new Date(dVal);
+    return isNaN(d.getTime()) ? String(dVal) : d.toLocaleString();
+  }
+  function badgeHtml(stRaw) {
+    var st = String(stRaw || "pending").toLowerCase();
+    var ok = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (ok) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function renderTxList() {
+    var path = (window.location.pathname || "").toLowerCase();
+    var isTx = path.indexOf("transaction") !== -1 || Boolean(document.getElementById("fcTxMainArea"));
+    if (!isTx) return;
+    var area = document.getElementById("fcTxMainArea") || document.querySelector("main");
+    if (!area) return;
+    var list = readAllTx();
+    if (!list.length) return;
+    area.innerHTML = list.map(function (tx) {
+      var code = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var method = escapeHtml(tx.method || "Add Money");
+      var sys = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amt = Number(tx.amount || 0).toFixed(2);
+      var dt = fmtDate(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confDt = isDone ? (fmtDate(confRaw) || fmtDate(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(dt) + "</div>" +
+            (confDt ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confDt) + "</div>" : "") +
+          "</div>" +
+          badgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + method + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + sys + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amt + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + code + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  hookVerifyActions();
+  renderTxList();
+  window.addEventListener("DOMContentLoaded", function () { hookVerifyActions(); renderTxList(); });
+  window.addEventListener("load", function () { hookVerifyActions(); renderTxList(); });
+  setTimeout(renderTxList, 250);
+  setTimeout(renderTxList, 800);
+})();
+</script>
+</body>
+</html>

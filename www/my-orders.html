@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>My Orders | FC Top Up</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.orders-page{
+  min-height:calc(100vh - 135px);
+  padding:28px 14px 110px;
+  background:#f4f7ff;
+}
+
+.orders-heading{
+  font-size:30px;
+  line-height:1.15;
+  font-weight:800;
+  letter-spacing:-.7px;
+  color:#111827;
+  margin:0 0 22px;
+}
+
+.orders-empty{
+  min-height:430px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:rgba(255,255,255,.98);
+  border:1px solid #e3e8f0;
+  border-radius:28px;
+  padding:38px 20px;
+  box-shadow:0 12px 38px rgba(31,67,120,.08);
+}
+
+.orders-empty-icon{
+  width:112px;
+  height:112px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#e9fff2,#ddf8e8);
+  display:grid;
+  place-items:center;
+  margin-bottom:23px;
+  color:#16c957;
+  box-shadow:inset 0 0 0 1px rgba(22,201,87,.08);
+}
+
+.orders-empty-icon svg{
+  width:52px;
+  height:52px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.orders-empty p{
+  color:#4b5563;
+  font-size:19px;
+  font-weight:600;
+  margin:0 0 25px;
+}
+
+.orders-now{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:220px;
+  min-height:52px;
+  padding:0 30px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#16c957,#0fb64b);
+  color:#fff;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:.3px;
+  box-shadow:0 9px 22px rgba(22,201,87,.24);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+
+.orders-now:active{
+  transform:scale(.97);
+  box-shadow:0 5px 14px rgba(22,201,87,.18);
+}
+
+html.dark-mode .orders-page{
+  background:#08110d;
+}
+
+html.dark-mode .orders-heading{
+  color:#f3f7f4;
+}
+
+html.dark-mode .orders-empty{
+  background:#101b16;
+  border-color:#203128;
+  box-shadow:none;
+}
+
+html.dark-mode .orders-empty-icon{
+  background:#183b25;
+}
+
+html.dark-mode .orders-empty p{
+  color:#aab8b0;
+}
+
+@media(max-width:700px){
+  .orders-page{
+    padding:26px 14px 105px;
+  }
+
+  .orders-heading{
+    font-size:29px;
+  }
+
+  .orders-empty{
+    min-height:430px;
+    border-radius:25px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html#home">
+    <img src="assets/prime-top-up-logo.png" alt="FC Top Up" class="prime-logo">
+  </a>
+
+  <div class="auth-actions">
+    <a class="login" href="login.html" id="loginButton">Login</a>
+
+    <div class="logged-user" id="loggedUser" hidden>
+      <button class="balance-box" id="balanceButton" type="button" aria-label="Wallet Balance">
+        <span class="balance-icon">৳</span>
+        <span class="balance-info">
+          <small>Balance</small>
+          <b id="headerBalance">৳ 0</b>
+        </span>
+      </button>
+
+      <button class="profile-box" id="profileButton" type="button" aria-label="Profile">
+        <img id="headerAvatar" src="" alt="Profile" hidden>
+        <span class="profile-fallback" id="profileFallback">♙</span>
+      </button>
+
+      <div class="profile-dropdown" id="profileDropdown" hidden>
+        <div class="profile-user">
+          <div class="profile-avatar-wrap">
+            <img id="dropdownAvatar" src="" alt="Profile" hidden>
+            <span class="profile-avatar-fallback" id="dropdownAvatarFallback">G</span>
+          </div>
+          <div class="profile-user-info">
+            <strong id="profileName">User</strong>
+            <small id="profileEmail"></small>
+          </div>
+        </div>
+
+        <div class="profile-logout-area">
+          <button class="dropdown-logout" id="logoutButton" type="button">
+            <span>↪ Logout</span>
+          </button>
+        </div>
+
+        <div class="dropdown-divider"></div>
+
+        <nav class="profile-menu-list" aria-label="Profile Menu">
+          <a href="index.html#home" class="dropdown-item">
+            <span>My Account</span>
+          </a>
+          <a href="my-orders.html" class="dropdown-item">
+            <span>My Orders</span>
+          </a>
+          <a href="index.html#home" class="dropdown-item">
+            <span>My Codes</span>
+          </a>
+          <a href="add-money.html" class="dropdown-item">
+            <span>Add Money</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap orders-page">
+  <h1 class="orders-heading">My Orders</h1>
+
+  <section class="orders-empty" aria-live="polite">
+    <div class="orders-empty-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M5 7h14l1 14H4L5 7Z"/>
+        <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+        <path d="M9 13h6"/>
+      </svg>
+    </div>
+    <p>No order data found!</p>
+    <a class="orders-now" href="index.html#ff">ORDER NOW</a>
+  </section>
+</main>
+
+<nav class="bottom-nav logged-in" id="bottomNav">
+  <a href="index.html#home">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+    Home
+  </a>
+
+  <a class="active" href="my-orders.html" data-member-nav="orders">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-3.8-6 3.8z"/></svg></span>
+    My Orders
+  </a>
+
+  <a href="add-money.html" class="add-money-nav">
+    <span class="add-money-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+    </span>
+    Add Money
+  </a>
+
+  <a href="my-codes.html" data-member-nav="codes">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.25" width="20" height="15.5" rx="4.2"/><path d="M6.5 8.75h9M6.5 13h5"/><circle cx="16.5" cy="13" r="0.8" fill="currentColor" stroke="none"/></svg></span>
+    My Codes
+  </a>
+
+  <a href="my-account.html" data-member-nav="account">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+    My Account
+  </a>
+</nav>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const loginButton = document.getElementById("loginButton");
+const loggedUser = document.getElementById("loggedUser");
+const headerAvatar = document.getElementById("headerAvatar");
+const profileFallback = document.getElementById("profileFallback");
+const dropdownAvatar = document.getElementById("dropdownAvatar");
+const dropdownAvatarFallback = document.getElementById("dropdownAvatarFallback");
+const profileButton = document.getElementById("profileButton");
+const profileDropdown = document.getElementById("profileDropdown");
+const profileName = document.getElementById("profileName");
+const profileEmail = document.getElementById("profileEmail");
+const logoutButton = document.getElementById("logoutButton");
+
+function closeProfileMenu(){
+  if(profileDropdown) profileDropdown.hidden = true;
+}
+
+function updateHeader(session){
+  const user = session?.user;
+
+  if(!user){
+    loginButton.hidden = false;
+    loggedUser.hidden = true;
+    return;
+  }
+
+  loginButton.hidden = true;
+  loggedUser.hidden = false;
+
+  const metadata = user.user_metadata || {};
+  const name = metadata.full_name || metadata.name || user.email || "User";
+  const avatar = metadata.avatar_url || metadata.picture || "";
+
+  profileName.textContent = name;
+  profileEmail.textContent = user.email || "";
+
+  if(avatar){
+    headerAvatar.src = avatar;
+    headerAvatar.hidden = false;
+    profileFallback.hidden = true;
+
+    dropdownAvatar.src = avatar;
+    dropdownAvatar.hidden = false;
+    dropdownAvatarFallback.hidden = true;
+  }else{
+    headerAvatar.hidden = true;
+    profileFallback.hidden = false;
+    dropdownAvatar.hidden = true;
+    dropdownAvatarFallback.hidden = false;
+  }
+}
+
+profileButton.addEventListener("click", event => {
+  event.stopPropagation();
+  profileDropdown.hidden = !profileDropdown.hidden;
+});
+
+profileDropdown.addEventListener("click", event => event.stopPropagation());
+
+document.addEventListener("click", closeProfileMenu);
+
+document.addEventListener("keydown", event => {
+  if(event.key === "Escape") closeProfileMenu();
+});
+
+logoutButton.addEventListener("click", async () => {
+  logoutButton.disabled = true;
+  const {error} = await supabase.auth.signOut();
+
+  if(error){
+    console.error("Logout error:", error);
+    logoutButton.disabled = false;
+    return;
+  }
+
+  window.location.href = "index.html";
+});
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  updateHeader(session);
+});
+
+const {data, error} = await supabase.auth.getSession();
+
+if(error){
+  console.error("Session error:", error);
+  updateHeader(null);
+}else{
+  updateHeader(data.session);
+}
+</script>
+
+<!-- BLUR_NAV_TRANSITION_V1 -->
+<!-- BLUR_NAV_TRANSITION_V1 -->
+<script>(function(){const el=document.createElement("div");el.className="page-blur-transition";el.setAttribute("aria-hidden","true");el.innerHTML="<div class=\"page-blur-spinner\"></div>";function mount(){if(document.body&&!document.querySelector(".page-blur-transition"))document.body.appendChild(el);}function show(){mount();el.classList.add("is-active");}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}window.addEventListener("pageshow",function(){el.classList.remove("is-active");});window.addEventListener("beforeunload",function(){show();});document.addEventListener("click",function(e){const a=e.target.closest("a[href]");if(!a)return;const h=(a.getAttribute("href")||"").trim();if(!h||h.startsWith("#")||h.startsWith("javascript:")||a.target==="_blank")return;show();},true);})();</script>
+<!-- /BLUR_NAV_TRANSITION_V1 -->
+
+
+
+
+
+<script type="module">
+  (async function renderCleanMyOrders() {
+    if (window.__fcMyOrdersRendered) return;
+    window.__fcMyOrdersRendered = true;
+
+    async function getOwnerKey() {
+      let uid = "";
+      let email = "";
+      try {
+        if (window.supabaseClient?.auth?.getUser) {
+          const { data } = await window.supabaseClient.auth.getUser();
+          if (data?.user) {
+            uid = String(data.user.id || "").trim();
+            email = String(data.user.email || "").trim().toLowerCase();
+          }
+        }
+      } catch (_) {}
+
+      if (!uid && !email) {
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i) || "";
+            const v = localStorage.getItem(k) || "";
+            if (!v || v === "null") continue;
+            if (/sb-.*-auth-token|supabase.auth.token/i.test(k)) {
+              const p = JSON.parse(v);
+              const u = p?.user || p?.currentSession?.user || p?.session?.user || null;
+              if (u) {
+                uid = String(u.id || "").trim();
+                email = String(u.email || "").trim().toLowerCase();
+                break;
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (!uid && !email) {
+        try {
+          const prof = JSON.parse(localStorage.getItem("fc_user_profile") || localStorage.getItem("user") || "{}");
+          uid = String(prof?.id || prof?.user_id || "").trim();
+          email = String(prof?.email || "").trim().toLowerCase();
+        } catch (_) {}
+      }
+      return { uid, email };
+    }
+
+    function fmt(iso) {
+      const d = iso ? new Date(iso) : new Date();
+      if (isNaN(d.getTime())) return { date: "06-12-2026", time: "11:30:00 AM" };
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      let h = d.getHours();
+      const ap = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return {
+        date: dd + "-" + mm + "-" + yyyy,
+        time: String(h).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0") + " " + ap
+      };
+    }
+
+    const { uid, email } = await getOwnerKey();
+    let allOrders = [];
+    try {
+      const parsed = JSON.parse(localStorage.getItem("fc_instant_orders") || "[]");
+      if (Array.isArray(parsed)) allOrders = parsed;
+    } catch (_) {}
+
+    const myOrders = allOrders.filter((item) => {
+      const k = String(item?.owner_key || "").trim().toLowerCase();
+      if (!k) return false;
+      return (uid && k === uid.toLowerCase()) || (email && k === email);
+    });
+
+    // Find "My Orders" heading cleanly without moving outer layout wrappers
+    const heading = Array.from(document.querySelectorAll("h1, h2, h3, div, p, span")).find((el) => {
+      if (el.closest("nav, header, footer")) return false;
+      const txt = (el.innerText || el.textContent || "").trim();
+      return /^mys+orders$/i.test(txt) && el.children.length === 0;
+    });
+
+    // Find empty state card ("No order data found!")
+    const emptyBox = Array.from(document.querySelectorAll("div, section, article")).find((el) => {
+      if (el === document.body || el === document.documentElement) return false;
+      const txt = (el.innerText || el.textContent || "").trim();
+      return /nos+orders+datas+found/i.test(txt) && txt.length < 240;
+    });
+
+    let wrap = document.getElementById("instantOrderCardsWrap");
+    if (myOrders.length > 0) {
+      if (emptyBox) {
+        const card = emptyBox.closest("div[class*='rounded'], div[style*='border-radius'], section") || emptyBox;
+        if (card && card !== document.body && card !== document.documentElement) {
+          card.style.display = "none";
+        }
+      }
+
+      if (!wrap) {
+        wrap = document.createElement("div");
+        wrap.id = "instantOrderCardsWrap";
+      }
+      wrap.style.cssText = "max-width:520px;margin:12px auto 90px;padding:0 12px;";
+      wrap.innerHTML = myOrders.map((item) => {
+        const st = String(item.status || "pending").toLowerCase();
+        const done = st === "completed" || st === "approved";
+        const cDate = fmt(item.created_at);
+        const uDate = fmt(item.updated_at || item.created_at);
+        return `
+          <div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,23,42,.04);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;">
+              <strong style="font-size:15px;color:#0f172a;">${item.id || "Order"}</strong>
+              <span style="padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;background:${done ? "#dcfce7" : "#fef3c7"};color:${done ? "#15803d" : "#b45309"};">${done ? "✓ Completed" : "Pending"}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9;">
+              <div>
+                <div style="font-size:12px;color:#64748b;">Order Date</div>
+                <div style="font-size:12px;font-weight:700;color:#0f172a;">${cDate.date}</div>
+                <div style="font-size:11px;color:#64748b;">${cDate.time}</div>
+              </div>
+              <div>
+                <div style="font-size:12px;color:#64748b;">Updated</div>
+                <div style="font-size:12px;font-weight:700;color:#0f172a;">${uDate.date}</div>
+                <div style="font-size:11px;color:#64748b;">${uDate.time}</div>
+              </div>
+            </div>
+            <div style="padding-top:10px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
+              <div style="display:flex;justify-content:space-between;"><span style="color:#64748b;">Package</span><strong style="color:#0f172a;">${item.package_name || "-"}</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:#64748b;">Total Price</span><strong style="color:#0f172a;">৳${Number(item.amount || 0).toFixed(2)}</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:#64748b;">Player ID</span><strong style="color:#0f172a;">${item.player_id || "-"}</strong></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (heading && heading.parentNode) {
+        heading.insertAdjacentElement("afterend", wrap);
+      } else if (emptyBox && emptyBox.parentNode) {
+        emptyBox.parentNode.insertBefore(wrap, emptyBox);
+      } else {
+        document.body.appendChild(wrap);
+      }
+    } else {
+      if (wrap) wrap.remove();
+      if (emptyBox) {
+        const card = emptyBox.closest("div[class*='rounded'], div[style*='border-radius'], section") || emptyBox;
+        if (card) card.style.display = "";
+      }
+    }
+  })();
+</script>
+<script src="fc-auth-orders.js"></script>
+
+
+
+
+
+
+
+<script id="fcPermanentTxEngine">
+(function () {
+  var BACKUP_PREFIX = "fc_permanent_tx_v1__";
+  function getSb() {
+    return window.supabaseClient || window.supabase || window._supabase || null;
+  }
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim()
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim()
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function userKeys(u) {
+    if (!u) return ["default_user"];
+    var list = [];
+    if (u.id) list.push(encodeURIComponent(String(u.id).trim().toLowerCase()));
+    if (u.email && u.email !== u.id) list.push(encodeURIComponent(String(u.email).trim().toLowerCase()));
+    return list.length ? list : ["default_user"];
+  }
+  function isMine(tx, u) {
+    if (!tx || typeof tx !== "object") return false;
+    if (!u) return true;
+    var uid = String(u.id || "").trim().toLowerCase();
+    var em = String(u.email || "").trim().toLowerCase();
+    var tUid = String(tx.user_id || tx.uid || "").trim().toLowerCase();
+    var tOwn = String(tx.owner_key || tx.owner || "").trim().toLowerCase();
+    var tEm = String(tx.user_email || tx.email || "").trim().toLowerCase();
+    if (!tUid && !tOwn && !tEm) return true;
+    return Boolean((uid && (tUid === uid || tOwn === uid)) || (em && (tEm === em || tOwn === em)));
+  }
+  function readStoredTx(u) {
+    var map = new Map();
+    var keys = userKeys(u);
+    var storageNames = [];
+    keys.forEach(function (k) {
+      storageNames.push("fc_tx_v2__" + k);
+      storageNames.push(BACKUP_PREFIX + k);
+    });
+    storageNames.push(BACKUP_PREFIX + "default_user");
+    storageNames.forEach(function (sk) {
+      try {
+        var arr = JSON.parse(localStorage.getItem(sk) || "[]");
+        if (Array.isArray(arr)) {
+          arr.forEach(function (item) {
+            if (!item || !isMine(item, u)) return;
+            var uniq = String(item.id || item.tx_id || item.trx_id || item.created_at || "");
+            if (!uniq) uniq = "tx_" + Math.random();
+            if (!map.has(uniq)) map.set(uniq, item);
+          });
+        }
+      } catch (_) {}
+    });
+    return Array.from(map.values());
+  }
+  function writeStoredTx(u, items) {
+    var keys = userKeys(u);
+    var map = new Map();
+    (Array.isArray(items) ? items : []).forEach(function (item) {
+      if (!item || !isMine(item, u)) return;
+      var uniq = String(item.id || item.tx_id || item.trx_id || item.created_at || "");
+      if (!uniq) uniq = "tx_" + Math.random();
+      if (!map.has(uniq)) map.set(uniq, item);
+    });
+    var clean = Array.from(map.values());
+    keys.forEach(function (k) {
+      try {
+        localStorage.setItem("fc_tx_v2__" + k, JSON.stringify(clean));
+        localStorage.setItem(BACKUP_PREFIX + k, JSON.stringify(clean));
+      } catch (_) {}
+    });
+    try { localStorage.setItem(BACKUP_PREFIX + "default_user", JSON.stringify(clean)); } catch (_) {}
+  }
+  function detectSystem(scope) {
+    var root = scope || document;
+    var q = new URLSearchParams(window.location.search || "");
+    var qSys = String(q.get("method") || q.get("gateway") || q.get("system") || q.get("provider") || "").trim();
+    if (qSys) return qSys;
+    var activeEl = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (activeEl) {
+      var m = activeEl.getAttribute("data-method") || activeEl.getAttribute("data-gateway") || activeEl.value || activeEl.innerText || "";
+      m = String(m).trim().split("\n")[0].trim();
+      if (m) return m;
+    }
+    var txt = String((root.body && root.body.innerText) || root.innerText || "");
+    var match = txt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়|CellFin|Tap|SureCash)\b/i);
+    return match ? match[0] : "bKash / Mobile Banking";
+  }
+  function getQueryAmount() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var a = parseFloat(q.get("amount") || "0");
+      return isNaN(a) ? 0 : a;
+    } catch (_) { return 0; }
+  }
+  function extractTxFromPage(scope) {
+    var u = getActiveUser();
+    var root = scope || document;
+    var inputs = Array.from(root.querySelectorAll("input, select, textarea"));
+    var txId = "";
+    var amount = getQueryAmount();
+    var sys = detectSystem(root);
+    inputs.forEach(function (el) {
+      var val = String(el.value || "").trim();
+      if (!val) return;
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "") + " " + (el.getAttribute("aria-label") || "")).toLowerCase();
+      if (el.tagName === "SELECT" || /method|gateway|payment|system|provider|bkash|nagad|rocket|upay/i.test(meta)) {
+        sys = val;
+      } else if (/trx|tx|transaction|id|ref|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        if (!txId) txId = val;
+      } else if (el.type === "number" || /amount|tk|৳|bdt|price|money|deposit/i.test(meta)) {
+        var n = parseFloat(val.replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) amount = n;
+      }
+    });
+    if (!txId) return null;
+    return {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "default_user",
+      owner_key: u ? u.id : "default_user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amount || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+  }
+  async function saveTxPermanent(tx) {
+    if (!tx || !tx.id) return;
+    var u = getActiveUser();
+    if (u) {
+      tx.user_id = u.id;
+      tx.owner_key = u.id;
+      tx.user_email = u.email;
+    }
+    var existing = readStoredTx(u);
+    existing.unshift(tx);
+    writeStoredTx(u, existing);
+    var sb = getSb();
+    if (sb && typeof sb.from === "function" && u && u.id && u.id !== "default_user") {
+      try {
+        await sb.from("transactions").upsert({
+          id: tx.id,
+          user_id: u.id,
+          method: tx.method || "Add Money",
+          system: tx.system || "bKash / Mobile Banking",
+          amount: tx.amount || 0,
+          status: tx.status || "pending",
+          created_at: tx.created_at
+        }, { onConflict: "id" });
+      } catch (_) {}
+    }
+  }
+  function bindCaptureListeners() {
+    if (document.body && document.body.dataset.fcPermBound === "1") return;
+    if (document.body) document.body.dataset.fcPermBound = "1";
+    document.addEventListener("submit", function (e) {
+      var tx = extractTxFromPage(e.target);
+      if (tx) saveTxPermanent(tx);
+    }, true);
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+      if (!btn) return;
+      var lbl = (btn.innerText || btn.value || "").toLowerCase();
+      if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(lbl)) {
+        var tx = extractTxFromPage(btn.closest("form, .modal, .card, .box, main") || document);
+        if (tx) saveTxPermanent(tx);
+      }
+    }, true);
+  }
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function formatDateSafe(val) {
+    if (!val) return "";
+    var d = new Date(val);
+    if (isNaN(d.getTime())) return String(val);
+    return d.toLocaleString();
+  }
+  function statusBadgeHtml(statusRaw) {
+    var st = String(statusRaw || "pending").toLowerCase();
+    var done = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (done) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;box-shadow:0 1px 4px rgba(21,128,61,.12);white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;box-shadow:0 1px 4px rgba(180,83,9,.12);white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function renderCardsNow() {
+    var area = document.getElementById("fcTxMainArea");
+    if (!area) return;
+    var u = getActiveUser();
+    var list = readStoredTx(u);
+    if (!list.length) {
+      area.innerHTML = "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:34px 20px;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.06);\"><div style=\"font-size:17px;font-weight:700;color:#0f172a;margin-bottom:6px;\">No data found</div><div style=\"font-size:13px;color:#64748b;\">এই অ্যাকাউন্টে এখনো কোনো ট্রানজেকশন হিস্টোরি নেই।</div></div>";
+      return;
+    }
+    area.innerHTML = list.map(function (tx) {
+      var txCode = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var methodVal = escapeHtml(tx.method || "Add Money");
+      var systemVal = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amtVal = Number(tx.amount || 0).toFixed(2);
+      var orderDate = formatDateSafe(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confirmedRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confirmedDate = isDone ? (formatDateSafe(confirmedRaw) || formatDateSafe(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07),inset 0 1px 0 rgba(255,255,255,.9);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(orderDate) + "</div>" +
+            (confirmedDate ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confirmedDate) + "</div>" : "") +
+          "</div>" +
+          statusBadgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + methodVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + systemVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amtVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + txCode + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  async function syncAndRender() {
+    bindCaptureListeners();
+    renderCardsNow();
+    var area = document.getElementById("fcTxMainArea");
+    if (!area) return;
+    var u = getActiveUser();
+    var sb = getSb();
+    if (sb && typeof sb.from === "function" && u && u.id && u.id !== "default_user") {
+      try {
+        var r = await sb.from("transactions").select("*").eq("user_id", u.id).order("created_at", { ascending: false });
+        if (r && Array.isArray(r.data) && r.data.length) {
+          var localList = readStoredTx(u);
+          writeStoredTx(u, r.data.concat(localList));
+          renderCardsNow();
+        }
+      } catch (_) {}
+    }
+  }
+  syncAndRender();
+  window.addEventListener("DOMContentLoaded", syncAndRender);
+  window.addEventListener("load", syncAndRender);
+  setTimeout(renderCardsNow, 250);
+  setTimeout(renderCardsNow, 800);
+})();
+</script>
+<script id="fcSharedTxHistoryFix">
+(function () {
+  var SHARED_KEY = "fc_shared_tx_history_v1";
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim(),
+            balance: Number(u.balance || 0)
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim(),
+              balance: 0
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function readSharedList() {
+    var map = new Map();
+    try {
+      var arr = JSON.parse(localStorage.getItem(SHARED_KEY) || "[]");
+      if (Array.isArray(arr)) {
+        arr.forEach(function (item) {
+          if (!item || typeof item !== "object") return;
+          var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+          if (!map.has(key)) map.set(key, item);
+        });
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/^fc_tx_v2__|^fc_permanent_tx_v1__/i.test(k)) {
+        try {
+          var extra = JSON.parse(localStorage.getItem(k) || "[]");
+          if (Array.isArray(extra)) {
+            extra.forEach(function (item) {
+              if (!item || typeof item !== "object") return;
+              var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+              if (!map.has(key)) map.set(key, item);
+            });
+          }
+        } catch (_) {}
+      }
+    }
+    return Array.from(map.values());
+  }
+  function writeSharedList(list) {
+    var map = new Map();
+    (Array.isArray(list) ? list : []).forEach(function (item) {
+      if (!item || typeof item !== "object") return;
+      var key = String(item.id || item.tx_id || item.trx_id || item.created_at || Math.random());
+      if (!map.has(key)) map.set(key, item);
+    });
+    var clean = Array.from(map.values());
+    try { localStorage.setItem(SHARED_KEY, JSON.stringify(clean)); } catch (_) {}
+    var u = getActiveUser();
+    if (u && (u.id || u.email)) {
+      var uidKey = encodeURIComponent(String(u.id || u.email).trim().toLowerCase());
+      try {
+        localStorage.setItem("fc_tx_v2__" + uidKey, JSON.stringify(clean));
+        localStorage.setItem("fc_permanent_tx_v1__" + uidKey, JSON.stringify(clean));
+      } catch (_) {}
+    }
+  }
+  function detectSystem(scope) {
+    var root = scope || document;
+    var q = new URLSearchParams(window.location.search || "");
+    var qSys = String(q.get("method") || q.get("gateway") || q.get("system") || q.get("provider") || "").trim();
+    if (qSys) return qSys;
+    var sel = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (sel) {
+      var m = sel.getAttribute("data-method") || sel.getAttribute("data-gateway") || sel.value || sel.innerText || "";
+      m = String(m).trim().split("\n")[0].trim();
+      if (m) return m;
+    }
+    var txt = String((root.body && root.body.innerText) || root.innerText || "");
+    var match = txt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়|CellFin|Tap|SureCash)\b/i);
+    return match ? match[0] : "bKash / Mobile Banking";
+  }
+  function getQueryAmount() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var a = parseFloat(q.get("amount") || "0");
+      return isNaN(a) ? 0 : a;
+    } catch (_) { return 0; }
+  }
+  function captureTx(scope) {
+    var root = scope || document;
+    var fields = Array.from(root.querySelectorAll("input, select, textarea"));
+    var txId = "";
+    var amount = getQueryAmount();
+    var sys = detectSystem(root);
+    fields.forEach(function (el) {
+      var val = String(el.value || "").trim();
+      if (!val) return;
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "") + " " + (el.getAttribute("aria-label") || "")).toLowerCase();
+      if (el.tagName === "SELECT" || /method|gateway|payment|system|provider|bkash|nagad|rocket|upay/i.test(meta)) {
+        sys = val;
+      } else if (/trx|tx|transaction|id|ref|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        if (!txId) txId = val;
+      } else if (el.type === "number" || /amount|tk|৳|bdt|price|money|deposit/i.test(meta)) {
+        var n = parseFloat(val.replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) amount = n;
+      }
+    });
+    if (!txId) return null;
+    var u = getActiveUser();
+    return {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "user",
+      owner_key: u ? u.id : "user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amount || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+  }
+  function saveTx(tx) {
+    if (!tx || !tx.id) return;
+    var list = readSharedList();
+    list.unshift(tx);
+    writeSharedList(list);
+  }
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function formatDateSafe(val) {
+    if (!val) return "";
+    var d = new Date(val);
+    if (isNaN(d.getTime())) return String(val);
+    return d.toLocaleString();
+  }
+  function statusBadgeHtml(statusRaw) {
+    var st = String(statusRaw || "pending").toLowerCase();
+    var done = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (done) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function getTargetContainer() {
+    return document.getElementById("fcTxMainArea") || document.querySelector("main, .transactions-list, #transactionsList, .tx-list, #txList");
+  }
+  function renderHistory() {
+    var path = (window.location.pathname || "").toLowerCase();
+    var isTxPage = path.indexOf("transaction") !== -1 || Boolean(document.getElementById("fcTxMainArea"));
+    if (!isTxPage) return;
+    var area = getTargetContainer();
+    if (!area) return;
+    var list = readSharedList();
+    if (!list.length) return;
+    area.innerHTML = list.map(function (tx) {
+      var txCode = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var methodVal = escapeHtml(tx.method || "Add Money");
+      var systemVal = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amtVal = Number(tx.amount || 0).toFixed(2);
+      var orderDate = formatDateSafe(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confirmedRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confirmedDate = isDone ? (formatDateSafe(confirmedRaw) || formatDateSafe(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(orderDate) + "</div>" +
+            (confirmedDate ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confirmedDate) + "</div>" : "") +
+          "</div>" +
+          statusBadgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + methodVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + systemVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amtVal + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + txCode + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  document.addEventListener("submit", function (e) {
+    var tx = captureTx(e.target);
+    if (tx) saveTx(tx);
+  }, true);
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+    if (!btn) return;
+    var lbl = (btn.innerText || btn.value || "").toLowerCase();
+    if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(lbl)) {
+      var tx = captureTx(btn.closest("form, .modal, .card, .box, main") || document);
+      if (tx) saveTx(tx);
+    }
+  }, true);
+  renderHistory();
+  window.addEventListener("DOMContentLoaded", renderHistory);
+  window.addEventListener("load", renderHistory);
+  setTimeout(renderHistory, 300);
+  setTimeout(renderHistory, 900);
+})();
+</script>
+<script id="fcBulletproofTxEngine">
+(function () {
+  var SHARED_KEY = "fc_shared_tx_history_v1";
+  function getActiveUser() {
+    try {
+      var raw = localStorage.getItem("fc_active_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.id || u.email)) {
+          return {
+            id: String(u.id || u.email).trim().toLowerCase(),
+            email: String(u.email || "").trim().toLowerCase(),
+            name: String(u.name || (u.email ? u.email.split("@")[0] : "User")).trim(),
+            balance: Number(u.balance || 0)
+          };
+        }
+      }
+    } catch (_) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/sb-.*-auth-token|supabase\.auth\.token/i.test(k)) {
+        try {
+          var p = JSON.parse(localStorage.getItem(k) || "null");
+          var usr = (p && (p.user || (p.currentSession && p.currentSession.user) || (p.session && p.session.user))) || null;
+          if (usr && (usr.id || usr.email)) {
+            var info = {
+              id: String(usr.id || usr.email).trim().toLowerCase(),
+              email: String(usr.email || "").trim().toLowerCase(),
+              name: String((usr.user_metadata && (usr.user_metadata.full_name || usr.user_metadata.name)) || (usr.email ? usr.email.split("@")[0] : "User")).trim(),
+              balance: 0
+            };
+            localStorage.setItem("fc_active_user", JSON.stringify(info));
+            return info;
+          }
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+  function readAllTx() {
+    var map = new Map();
+    var keysToCheck = [SHARED_KEY];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i) || "";
+      if (/^fc_tx_v2__|^fc_permanent_tx_v1__/i.test(k) && keysToCheck.indexOf(k) === -1) {
+        keysToCheck.push(k);
+      }
+    }
+    keysToCheck.forEach(function (sk) {
+      try {
+        var arr = JSON.parse(localStorage.getItem(sk) || "[]");
+        if (Array.isArray(arr)) {
+          arr.forEach(function (tx) {
+            if (!tx || typeof tx !== "object") return;
+            var id = String(tx.id || tx.tx_id || tx.trx_id || "").trim();
+            var key = id || String(tx.created_at || Math.random());
+            if (!map.has(key)) map.set(key, tx);
+          });
+        }
+      } catch (_) {}
+    });
+    return Array.from(map.values());
+  }
+  function writeAllTx(list) {
+    var map = new Map();
+    (Array.isArray(list) ? list : []).forEach(function (tx) {
+      if (!tx || typeof tx !== "object") return;
+      var id = String(tx.id || tx.tx_id || tx.trx_id || "").trim();
+      var key = id || String(tx.created_at || Math.random());
+      if (!map.has(key)) map.set(key, tx);
+    });
+    var clean = Array.from(map.values());
+    if (!clean.length) return;
+    var encoded = JSON.stringify(clean);
+    try { localStorage.setItem(SHARED_KEY, encoded); } catch (_) {}
+    var u = getActiveUser();
+    if (u && (u.id || u.email)) {
+      var uk = encodeURIComponent(String(u.id || u.email).trim().toLowerCase());
+      try {
+        localStorage.setItem("fc_tx_v2__" + uk, encoded);
+        localStorage.setItem("fc_permanent_tx_v1__" + uk, encoded);
+      } catch (_) {}
+    }
+  }
+  function detectGatewaySystem(scope) {
+    var root = scope || document;
+    var file = (window.location.pathname || "").toLowerCase();
+    if (file.indexOf("bkash") !== -1) return "bKash";
+    if (file.indexOf("nagad") !== -1) return "Nagad";
+    if (file.indexOf("rocket") !== -1) return "Rocket";
+    if (file.indexOf("upay") !== -1) return "Upay";
+    var q = new URLSearchParams(window.location.search || "");
+    var qm = String(q.get("method") || q.get("gateway") || q.get("system") || "").trim();
+    if (qm) return qm;
+    var active = root.querySelector(".active[data-method], .selected[data-method], .active[data-gateway], .selected[data-gateway], .method.active, .method-card.active, .payment-method.active, input[type='radio']:checked");
+    if (active) {
+      var val = active.getAttribute("data-method") || active.getAttribute("data-gateway") || active.value || active.innerText || "";
+      val = String(val).trim().split("\n")[0].trim();
+      if (val) return val;
+    }
+    var bodyTxt = String((document.body && document.body.innerText) || "");
+    var hit = bodyTxt.match(/\b(bKash|Bkash|বিকাশ|Nagad|নগদ|Rocket|রকেট|Upay|উপায়)\b/i);
+    return hit ? hit[0] : "bKash / Mobile Banking";
+  }
+  function readAmountVal(scope) {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var qa = parseFloat(q.get("amount") || "0");
+      if (!isNaN(qa) && qa > 0) return qa;
+    } catch (_) {}
+    var root = scope || document;
+    var els = Array.from(root.querySelectorAll("input, [data-amount], [data-price], #payAmount, #amount, .amount, .price"));
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var raw = el.value !== undefined && el.value !== "" ? el.value : (el.getAttribute("data-amount") || el.getAttribute("data-price") || el.innerText || "");
+      var meta = ((el.id || "") + " " + (el.name || "") + " " + (el.placeholder || "")).toLowerCase();
+      if (/amount|tk|৳|bdt|price|pay|deposit/i.test(meta) || el.id === "payAmount") {
+        var n = parseFloat(String(raw).replace(/[^0-9.]/g, ""));
+        if (!isNaN(n) && n > 0) return n;
+      }
+    }
+    return 0;
+  }
+  function readTxIdVal(scope) {
+    var root = scope || document;
+    var inputs = Array.from(root.querySelectorAll("input[type='text'], input:not([type]), input[type='search'], input[type='number'], textarea"));
+    for (var i = 0; i < inputs.length; i++) {
+      var inp = inputs[i];
+      var v = String(inp.value || "").trim();
+      if (!v) continue;
+      var meta = ((inp.id || "") + " " + (inp.name || "") + " " + (inp.placeholder || "") + " " + (inp.getAttribute("aria-label") || "")).toLowerCase();
+      if (/trx|tx|transaction|id|ref|code|sender|number|account/i.test(meta) && !/amount|tk|৳|bdt|price/i.test(meta)) {
+        return v;
+      }
+    }
+    for (var j = 0; j < inputs.length; j++) {
+      var v2 = String(inputs[j].value || "").trim();
+      if (v2 && v2.length >= 4) return v2;
+    }
+    return "";
+  }
+  function captureAndPersist(scope) {
+    var txId = readTxIdVal(scope);
+    if (!txId) return null;
+    var u = getActiveUser();
+    var sys = detectGatewaySystem(scope);
+    var amt = readAmountVal(scope);
+    var txObj = {
+      id: txId,
+      tx_id: txId,
+      user_id: u ? u.id : "user",
+      owner_key: u ? u.id : "user",
+      user_email: u ? u.email : "",
+      method: "Add Money",
+      system: sys,
+      platform: sys,
+      amount: amt || 0,
+      status: "pending",
+      created_at: new Date().toISOString()
+    };
+    var list = readAllTx();
+    list.unshift(txObj);
+    writeAllTx(list);
+    return txObj;
+  }
+  function hookVerifyActions() {
+    if (document.body && document.body.dataset.fcBpHooked === "1") return;
+    if (document.body) document.body.dataset.fcBpHooked = "1";
+    document.addEventListener("submit", function (e) {
+      captureAndPersist(e.target || document);
+    }, true);
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("button, [role='button'], input[type='submit'], a");
+      if (!btn) return;
+      var txt = (btn.innerText || btn.value || "").toLowerCase();
+      if (/verify|confirm|submit|pay|complete|done|check|সাবমিট|নিশ্চিত|ভেরিফাই/i.test(txt)) {
+        captureAndPersist(btn.closest("form, .modal, .card, .box, main") || document);
+      }
+    }, true);
+  }
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function fmtDate(dVal) {
+    if (!dVal) return "";
+    var d = new Date(dVal);
+    return isNaN(d.getTime()) ? String(dVal) : d.toLocaleString();
+  }
+  function badgeHtml(stRaw) {
+    var st = String(stRaw || "pending").toLowerCase();
+    var ok = st === "completed" || st === "approved" || st === "success" || st === "confirmed";
+    if (ok) {
+      return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #86efac;white-space:nowrap;\">" +
+        "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>" +
+        "<span>Completed</span></span>";
+    }
+    return "<span style=\"display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;white-space:nowrap;\">" +
+      "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>" +
+      "<span>Pending</span></span>";
+  }
+  function renderTxList() {
+    var path = (window.location.pathname || "").toLowerCase();
+    var isTx = path.indexOf("transaction") !== -1 || Boolean(document.getElementById("fcTxMainArea"));
+    if (!isTx) return;
+    var area = document.getElementById("fcTxMainArea") || document.querySelector("main");
+    if (!area) return;
+    var list = readAllTx();
+    if (!list.length) return;
+    area.innerHTML = list.map(function (tx) {
+      var code = escapeHtml(tx.id || tx.tx_id || tx.trx_id || "N/A");
+      var method = escapeHtml(tx.method || "Add Money");
+      var sys = escapeHtml(tx.system || tx.platform || tx.gateway || "bKash / Mobile Banking");
+      var amt = Number(tx.amount || 0).toFixed(2);
+      var dt = fmtDate(tx.created_at || tx.ordered_at || tx.date) || "N/A";
+      var confRaw = tx.confirmed_at || tx.approved_at || tx.completed_at || tx.updated_at || "";
+      var stLower = String(tx.status || "pending").toLowerCase();
+      var isDone = stLower === "completed" || stLower === "approved" || stLower === "success" || stLower === "confirmed";
+      var confDt = isDone ? (fmtDate(confRaw) || fmtDate(new Date().toISOString())) : "";
+      return "<div style=\"background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1.5px solid #cbd5e1;border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 10px 26px rgba(15,23,42,.07);\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;\">" +
+          "<div style=\"font-size:12px;color:#475569;line-height:1.5;\">" +
+            "<div><strong style=\"color:#0f172a;\">Date:</strong> " + escapeHtml(dt) + "</div>" +
+            (confDt ? "<div style=\"color:#15803d;margin-top:3px;\"><strong>Confirmed:</strong> " + escapeHtml(confDt) + "</div>" : "") +
+          "</div>" +
+          badgeHtml(tx.status) +
+        "</div>" +
+        "<div style=\"padding-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;\">" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Method</span><strong style=\"color:#0f172a;\">" + method + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">System</span><strong style=\"color:#2563eb;\">" + sys + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;gap:12px;\"><span style=\"color:#64748b;font-weight:600;\">Amount</span><strong style=\"color:#0f172a;\">৳" + amt + "</strong></div>" +
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;margin-top:2px;border-top:1px solid #e2e8f0;\">" +
+            "<span style=\"color:#64748b;font-weight:600;\">Transaction ID</span>" +
+            "<strong style=\"color:#0f172a;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:10px;word-break:break-all;text-align:right;\">" + code + "</strong>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  hookVerifyActions();
+  renderTxList();
+  window.addEventListener("DOMContentLoaded", function () { hookVerifyActions(); renderTxList(); });
+  window.addEventListener("load", function () { hookVerifyActions(); renderTxList(); });
+  setTimeout(renderTxList, 250);
+  setTimeout(renderTxList, 800);
+})();
+</script>
+</body>
+</html>

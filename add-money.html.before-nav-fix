@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>FC Top Up | Add Money</title>
+
+  <style>
+/* ============================================================
+   FC TOP UP — ADD MONEY PREMIUM REDESIGN
+   ============================================================ */
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",Arial,sans-serif;
+  background:#f5f8fc;
+  color:#17202b;
+}
+
+body{
+  padding-bottom:76px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.add-header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  height:64px;
+  background:#fff;
+  border-bottom:1px solid #e5ebf2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+  box-shadow:0 2px 14px rgba(25,48,78,.06);
+}
+
+.add-header>a:first-child{
+  display:flex;
+  align-items:center;
+  min-width:0;
+}
+
+.add-logo{
+  width:174px;
+  max-width:64vw;
+  height:48px;
+  object-fit:contain;
+  object-position:left center;
+  display:block;
+}
+
+.back-btn{
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  border:1px solid #dce6f3;
+  border-radius:50%;
+  background:#1268df;
+  color:#fff;
+  text-decoration:none;
+  font-size:25px;
+  line-height:1;
+  font-weight:700;
+  box-shadow:0 6px 16px rgba(18,104,223,.20);
+}
+
+.back-btn:active{
+  transform:scale(.95);
+}
+
+/* =========================
+   MAIN AREA
+   ========================= */
+
+.add-main{
+  min-height:calc(100dvh - 64px);
+  padding:28px 14px 34px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+}
+
+.add-card{
+  width:100%;
+  max-width:520px;
+  margin:0 auto;
+  background:#fff;
+  border:1px solid #e4eaf1;
+  border-radius:17px;
+  box-shadow:0 12px 34px rgba(28,53,84,.08);
+  overflow:hidden;
+}
+
+/* =========================
+   TITLE
+   ========================= */
+
+.add-title{
+  margin:0;
+  padding:19px 20px 18px;
+  border-bottom:1px solid #edf1f5;
+  color:#182331;
+  font-family:inherit;
+  font-size:25px;
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:-.3px;
+}
+
+/* =========================
+   FORM
+   ========================= */
+
+.add-form{
+  padding:21px 20px 23px;
+}
+
+.amount-label{
+  display:block;
+  margin:0 0 8px;
+  color:#435264;
+  font-family:inherit;
+  font-size:14px;
+  line-height:1.3;
+  font-weight:700;
+}
+
+.amount-input{
+  width:100%;
+  height:56px;
+  padding:0 16px;
+  border:1.5px solid #d7e0ea;
+  border-radius:11px;
+  outline:none;
+  background:#fbfcfe;
+  color:#17202b;
+  font-family:inherit;
+  font-size:18px;
+  font-weight:600;
+  box-shadow:inset 0 1px 2px rgba(18,38,64,.025);
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+
+.amount-input:focus{
+  border-color:#1268df;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(18,104,223,.09);
+}
+
+.amount-input::placeholder{
+  color:#a1abb8;
+  font-weight:500;
+}
+
+.add-money-button{
+  width:100%;
+  height:54px;
+  margin-top:13px;
+  border:0;
+  border-radius:11px;
+  background:#1268df;
+  color:#fff;
+  font-family:inherit;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 7px 17px rgba(18,104,223,.18);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+
+.add-money-button:active{
+  transform:translateY(1px);
+  box-shadow:0 4px 11px rgba(18,104,223,.15);
+}
+
+/* =========================
+   BOTTOM NAVIGATION
+   ========================= */
+
+.bottom-nav{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  height:68px;
+  z-index:50;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  background:#fff;
+  border-top:1px solid #e1e7ee;
+  box-shadow:0 -5px 20px rgba(22,42,68,.07);
+}
+
+.bottom-nav a{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:3px;
+  padding-top:7px;
+  color:#7c8781;
+  text-decoration:none;
+  font-size:9px;
+  line-height:1;
+  font-weight:650;
+}
+
+.bottom-nav a.active{
+  color:#1268df;
+  font-weight:850;
+}
+
+.nav-icon{
+  width:25px;
+  height:25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.nav-icon svg{
+  width:23px;
+  height:23px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.add-nav{
+  color:#1268df!important;
+  padding-top:32px!important;
+}
+
+.add-nav-circle{
+  position:absolute;
+  top:-24px;
+  left:50%;
+  transform:translateX(-50%);
+  width:50px;
+  height:50px;
+  border:4px solid #fff;
+  border-radius:50%;
+  background:#1268df;
+  color:#fff;
+  display:grid;
+  place-items:center;
+  box-shadow:0 7px 18px rgba(18,104,223,.23);
+}
+
+.add-nav-circle svg{
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.3;
+  stroke-linecap:round;
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media(max-width:700px){
+
+  .add-header{
+    height:62px;
+    padding:0 13px;
+  }
+
+  .add-logo{
+    width:170px;
+    height:46px;
+  }
+
+  .back-btn{
+    width:39px;
+    height:39px;
+    flex-basis:39px;
+    font-size:24px;
+  }
+
+  .add-main{
+    min-height:calc(100dvh - 62px);
+    padding:25px 12px 28px;
+  }
+
+  .add-card{
+    max-width:520px;
+    border-radius:16px;
+  }
+
+  .add-title{
+    padding:18px 17px 17px;
+    font-size:23px;
+  }
+
+  .add-form{
+    padding:20px 16px 21px;
+  }
+
+  .amount-label{
+    margin-bottom:8px;
+    font-size:13.5px;
+  }
+
+  .amount-input{
+    height:54px;
+    padding:0 15px;
+    border-radius:11px;
+    font-size:17px;
+  }
+
+  .add-money-button{
+    height:52px;
+    margin-top:12px;
+    border-radius:11px;
+    font-size:15.5px;
+  }
+
+  .bottom-nav{
+    }
+
+  .bottom-nav a{
+    padding:7px 1px 0;
+    gap:4px;
+    font-size:10px;
+  }
+
+  .nav-icon{
+    width:28px;
+    height:27px;
+  }
+
+  .nav-icon svg{
+    width:25px;
+    height:25px;
+  }
+
+  .add-nav{
+    padding-top:31px!important;
+  }
+
+  .add-nav-circle{
+    top:-23px;
+    width:49px;
+    height:49px;
+  }
+
+  .add-nav-circle svg{
+    width:23px;
+    height:23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+  <header class="add-header">
+    <a href="index.html#home" aria-label="FC Top Up Home">
+      <img
+        src="assets/prime-top-up-logo.png"
+        alt="FC Top Up"
+        class="add-logo"
+      >
+    </a>
+
+    <a class="back-btn" href="index.html#home" aria-label="Back">‹</a>
+  </header>
+
+  <main class="add-main">
+    <section class="add-card">
+      <h1 class="add-title">Add Money</h1>
+
+      <form class="add-form" id="addMoneyForm">
+        <label class="amount-label" for="amount">Enter the amount</label>
+
+        <input
+          class="amount-input"
+          id="amount"
+          name="amount"
+          type="number"
+          inputmode="decimal"
+          min="1"
+          step="1"
+          placeholder="Amount"
+          autocomplete="off"
+        >
+
+        <button class="add-money-button" type="submit">
+          Click Here To Add Money
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation"></nav>
+
+  <script type="module">
+    import { supabase } from "./supabase.js";
+
+    const bottomNav = document.getElementById("bottomNav");
+
+    function renderBottomNav(user) {
+      if (!bottomNav) return;
+
+      if (user) {
+        bottomNav.innerHTML = `
+          <a href="index.html#home">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+              </svg>
+            </span>
+            Home
+          </a>
+
+          <a href="my-orders.html">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3.5h12v17l-6-3.8-6 3.8z"/>
+              </svg>
+            </span>
+            My Orders
+          </a>
+
+          <a class="add-nav active" href="add-money.html">
+            <span class="add-nav-circle">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+            Add Money
+          </a>
+
+          <a href="my-codes.html">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4.25" width="20" height="15.5" rx="4.2"/>
+                <path d="M6.5 8.75h9M6.5 13h5"/>
+                <circle cx="16.5" cy="13" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            My Codes
+          </a>
+
+          <a href="my-account.html">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+              </svg>
+            </span>
+            My Account
+          </a>
+        `;
+      } else {
+        bottomNav.innerHTML = `
+          <a href="index.html#home">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+              </svg>
+            </span>
+            Home
+          </a>
+
+          <a href="https://www.youtube.com/@Advance-top-up" target="_blank" rel="noopener">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="3"/>
+                <path d="m10 9 5 3-5 3z"/>
+              </svg>
+            </span>
+            Tutorial
+          </a>
+
+          <a class="add-nav active" href="add-money.html">
+            <span class="add-nav-circle">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+            Add Money
+          </a>
+
+          <a href="index.html#ff">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4" width="6" height="6" rx="1"/>
+                <rect x="14" y="4" width="6" height="6" rx="1"/>
+                <rect x="4" y="14" width="6" height="6" rx="1"/>
+                <rect x="14" y="14" width="6" height="6" rx="1"/>
+              </svg>
+            </span>
+            TopUp
+          </a>
+
+          <a href="index.html#contact">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4l-3 3-3-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
+                <path d="M8 10h8M8 13h5"/>
+              </svg>
+            </span>
+            Contact Us
+          </a>
+        `;
+      }
+    }
+
+    const { data } = await supabase.auth.getSession();
+    renderBottomNav(data.session?.user || null);
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+      renderBottomNav(session?.user || null);
+    });
+  </script>
+
+  <script>
+    document.getElementById("addMoneyForm").addEventListener("submit", function(event){
+      event.preventDefault();
+
+      const input = document.getElementById("amount");
+      const amount = Number(input.value);
+
+      if (!Number.isFinite(amount) || amount <= 0) {
+        input.focus();
+        input.setCustomValidity("Enter a valid amount.");
+        input.reportValidity();
+        input.setCustomValidity("");
+        return;
+      }
+
+      window.location.href = "payment.html?amount=" + encodeURIComponent(amount.toFixed(2));
+    });
+  </script>
+
+</body>
+</html>
