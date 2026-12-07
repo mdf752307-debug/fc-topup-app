@@ -1343,5 +1343,122 @@
   setTimeout(renderTxList, 800);
 })();
 </script>
+<!-- FC_ALL_UI_RESCUE_START -->
+<script>
+(function () {
+  function applyThemeNow(isDark) {
+    try {
+      document.documentElement.classList.toggle("dark-mode", !!isDark);
+      if (document.body) document.body.classList.toggle("dark-mode", !!isDark);
+      var btn = document.getElementById("themeToggle");
+      var txt = btn ? btn.querySelector(".theme-toggle-text") : null;
+      if (txt) txt.textContent = isDark ? "Dark Mode" : "White Mode";
+      if (btn) btn.setAttribute("aria-label", isDark ? "Switch to white mode" : "Switch to dark mode");
+    } catch (e) {}
+  }
+
+  try {
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem("primeTopUpTheme"); } catch (e) {}
+    applyThemeNow(savedTheme === "dark");
+  } catch (e) {}
+
+  document.addEventListener("click", function (ev) {
+    try {
+      var toggleBtn = ev.target && ev.target.closest ? ev.target.closest("#themeToggle") : null;
+      if (!toggleBtn) return;
+      ev.preventDefault();
+      var nextDark = !document.documentElement.classList.contains("dark-mode");
+      applyThemeNow(nextDark);
+      try { localStorage.setItem("primeTopUpTheme", nextDark ? "dark" : "light"); } catch (e) {}
+    } catch (e) {}
+  }, true);
+
+  function fixImagesAndNavAndHeader() {
+    try {
+      // 1. Ensure header & balance are visible
+      var hdr = document.querySelector("header.site-header, header");
+      if (hdr) {
+        hdr.style.removeProperty("display");
+        if (getComputedStyle(hdr).display === "none") hdr.style.display = "flex";
+        hdr.style.visibility = "visible";
+        hdr.style.opacity = "1";
+      }
+      var bal = document.getElementById("headerBalance");
+      if (bal && (!bal.textContent || !bal.textContent.trim())) {
+        bal.textContent = "৳ 0";
+      }
+
+      // 2. Fix broken/relative image paths in WebView
+      var imgs = document.querySelectorAll("img");
+      imgs.forEach(function (img) {
+        try {
+          var rawSrc = (img.getAttribute("src") || "").trim();
+          if (!rawSrc && img.id !== "headerAvatar" && img.id !== "dropdownAvatar") {
+            var dataSrc = img.getAttribute("data-src") || img.getAttribute("src");
+            if (dataSrc) img.setAttribute("src", dataSrc);
+          }
+          if (rawSrc.startsWith("/assets/")) {
+            img.setAttribute("src", "." + rawSrc);
+          }
+          if (!img.dataset.rescueBound) {
+            img.dataset.rescueBound = "1";
+            img.addEventListener("error", function () {
+              if (img.dataset.retried) return;
+              img.dataset.retried = "1";
+              var cur = (img.getAttribute("src") || "").trim();
+              if (cur.startsWith("assets/")) {
+                img.setAttribute("src", "./" + cur);
+              } else if (cur.startsWith("/")) {
+                img.setAttribute("src", "." + cur);
+              }
+            });
+          }
+          if (img.complete && img.naturalWidth === 0 && rawSrc && img.id !== "headerAvatar" && img.id !== "dropdownAvatar" && !img.dataset.retried) {
+            img.dispatchEvent(new Event("error"));
+          }
+        } catch (e) {}
+      });
+
+      // 3. Ensure bottom navigation items are not stuck hidden
+      var nav = document.getElementById("bottomNav");
+      if (nav) {
+        nav.style.display = "flex";
+        nav.style.visibility = "visible";
+        nav.style.opacity = "1";
+        var links = nav.querySelectorAll("a");
+        var visibleCount = 0;
+        links.forEach(function (a) {
+          var isMember = a.classList.contains("member-nav-item") || a.id === "addMoneyNav";
+          if (!isMember) {
+            a.hidden = false;
+            a.style.display = "";
+            visibleCount++;
+          }
+        });
+        // If no items are visible at all, show all links so navigation is usable
+        if (visibleCount === 0) {
+          links.forEach(function (a) {
+            a.hidden = false;
+            a.style.display = "";
+          });
+        }
+      }
+    } catch (e) {}
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", fixImagesAndNavAndHeader);
+  } else {
+    fixImagesAndNavAndHeader();
+  }
+  window.addEventListener("load", fixImagesAndNavAndHeader);
+  setTimeout(fixImagesAndNavAndHeader, 200);
+  setTimeout(fixImagesAndNavAndHeader, 800);
+  setTimeout(fixImagesAndNavAndHeader, 1800);
+})();
+</script>
+<!-- FC_ALL_UI_RESCUE_END -->
+
 </body>
 </html>
