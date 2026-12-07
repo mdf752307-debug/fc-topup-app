@@ -1,5 +1,28 @@
 import { supabase } from "./supabase.js";
 
+(function () {
+  try {
+    function applyThemeSafe(isDark) {
+      document.documentElement.classList.toggle("dark-mode", !!isDark);
+      document.body && document.body.classList.toggle("dark-mode", !!isDark);
+      var btn = document.getElementById("themeToggle");
+      var txt = btn ? btn.querySelector(".theme-toggle-text") : null;
+      if (txt) txt.textContent = isDark ? "Dark Mode" : "White Mode";
+      if (btn) btn.setAttribute("aria-label", isDark ? "Switch to white mode" : "Switch to dark mode");
+    }
+    var saved = null;
+    try { saved = localStorage.getItem("primeTopUpTheme"); } catch (e) {}
+    applyThemeSafe(saved === "dark");
+    document.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("#themeToggle") : null;
+      if (!btn) return;
+      var nextDark = !document.documentElement.classList.contains("dark-mode");
+      applyThemeSafe(nextDark);
+      try { localStorage.setItem("primeTopUpTheme", nextDark ? "dark" : "light"); } catch (e) {}
+    });
+  } catch (e) {}
+})();
+
 const themeToggle = document.getElementById("themeToggle");
 const themeText = themeToggle?.querySelector(".theme-toggle-text");
 
