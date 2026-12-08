@@ -785,8 +785,7 @@
 
           const redirectTo = getAuthRedirectUrl();
           const { data, error } = await supabase.auth.signInWithOAuth({
-            provider: 'google',
-            options: {
+            provider: 'google'      options: {
               redirectTo,
               skipBrowserRedirect: isCapacitorApp()
             }
@@ -1742,8 +1741,7 @@ if (isCapacitorApp() && window.Capacitor && window.Capacitor.Plugins && window.C
         options.skipBrowserRedirect = true;
       }
       const { data, error } = await client.auth.signInWithOAuth({
-        provider: 'google',
-        options: options
+        provider: 'google'  options: options
       });
       if (error) {
         alert('Google login failed: ' + error.message);
@@ -1881,8 +1879,7 @@ window.fcDirectGoogleLogin = async function(ev) {
     if (isNative) opts.skipBrowserRedirect = true;
 
     const { data, error } = await client.auth.signInWithOAuth({
-      provider: 'google',
-      options: opts
+      provider: 'google'options: opts
     });
     if (error) {
       alert('OAuth Error: ' + error.message);
@@ -2052,8 +2049,7 @@ window.fcDirectGoogleLogin = async function(ev) {
       if (isNative) options.skipBrowserRedirect = true;
 
       const { data, error } = await client.auth.signInWithOAuth({
-        provider: 'google',
-        options: options
+        provider: 'google'  options: options
       });
       if (error) {
         alert('OAuth Error: ' + error.message);
@@ -2205,8 +2201,7 @@ window.nativeGoogleLogin = async function() {
     });
 
     const res = await SocialLogin.login({
-      provider: 'google',
-      options: { scopes: ['email', 'profile'] }
+      provider: 'google'
     });
 
     const idToken = (res && res.result && res.result.idToken) || (res && res.idToken);
@@ -2216,8 +2211,7 @@ window.nativeGoogleLogin = async function() {
     }
 
     const { data, error } = await client.auth.signInWithIdToken({
-      provider: 'google',
-      token: idToken
+      provider: 'google'token: idToken
     });
 
     if (error) {
