@@ -2179,57 +2179,6 @@ window.fcDirectGoogleLogin = async function(ev) {
 
 
 <script>
-window.nativeGoogleLogin = async function() {
-  try {
-    const SocialLogin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SocialLogin;
-    const client = (typeof getSB === 'function' && getSB()) || (typeof getClient === 'function' && getClient()) || window.supabaseClient || window.sb;
-
-    if (!SocialLogin) {
-      alert('Native SocialLogin প্লাগিন পাওয়া যায়নি।');
-      return;
-    }
-    if (!client || !client.auth) {
-      alert('Supabase client প্রস্তুত নয়।');
-      return;
-    }
-
-    await SocialLogin.initialize({
-      google: {
-        webClientId: '1017299323549-lqatg7r3squlr88lmitoqt09pq47eon1.apps.googleusercontent.com',
-        mode: 'online'
-      }
-    });
-
-    const res = await SocialLogin.login({
-      provider: 'google'
-    });
-
-    const idToken = (res && res.result && res.result.idToken) || (res && res.idToken);
-    if (!idToken) {
-      alert('Google থেকে idToken পাওয়া যায়নি।');
-      return;
-    }
-
-    const { data, error } = await client.auth.signInWithIdToken({
-      provider: 'google'token: idToken
-    });
-
-    if (error) {
-      alert('Supabase SignIn Error: ' + error.message);
-      return;
-    }
-
-    if (data && data.session) {
-      window.location.replace('./index.html');
-    }
-  } catch (err) {
-    alert('Native Google Login Failed: ' + (err && err.message ? err.message : String(err)));
-  }
-};
-</script>
-
-
-<script>
 (function() {
   function isNativeCap() {
     return !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
@@ -2260,5 +2209,58 @@ window.nativeGoogleLogin = async function() {
 })();
 </script>
 
+<script>
+window.nativeGoogleLogin = async function() {
+  try {
+    const cap = window.Capacitor;
+    const SocialLogin = cap && cap.Plugins && cap.Plugins.SocialLogin;
+    const client = (typeof getSB === 'function' && getSB()) || (typeof getClient === 'function' && getClient()) || window.supabaseClient || window.sb;
+
+    if (!SocialLogin) {
+      alert('Native SocialLogin প্লাগিন পাওয়া যায়নি।');
+      return;
+    }
+    if (!client || !client.auth) {
+      alert('Supabase client প্রস্তুত নয়।');
+      return;
+    }
+
+    await SocialLogin.initialize({
+      google: {
+        webClientId: '1017299323549-lqatg7r3squlr88lmitoqt09pq47eon1.apps.googleusercontent.com',
+        mode: 'online'
+      }
+    });
+
+    const res = await SocialLogin.login({
+      provider: 'google'
+    });
+
+    const idToken = (res && res.result && res.result.idToken) || (res && res.idToken);
+    if (!idToken) {
+      alert('Google থেকে idToken পাওয়া যায়নি।');
+      return;
+    }
+
+    const { data, error } = await client.auth.signInWithIdToken({
+      provider: 'google',
+      token: idToken
+    });
+
+    if (error) {
+      alert('Supabase SignIn Error: ' + error.message);
+      return;
+    }
+
+    if (data && data.session) {
+      window.location.replace('./index.html');
+    } else {
+      alert('লগইন রেসপন্স এসেছে কিন্তু সেশন তৈরি হয়নি।');
+    }
+  } catch (err) {
+    alert('Native Google Login Failed: ' + (err && err.message ? err.message : String(err)));
+  }
+};
+</script>
 </body>
 </html>
