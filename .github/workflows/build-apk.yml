@@ -22,6 +22,19 @@ jobs:
           python3 -c 'p="android/app/src/main/AndroidManifest.xml"; s=open(p,encoding="utf-8").read(); flt="      <intent-filter android:autoVerify=\"false\">\n        <action android:name=\"android.intent.action.VIEW\" />\n        <category android:name=\"android.intent.category.DEFAULT\" />\n        <category android:name=\"android.intent.category.BROWSABLE\" />\n        <data android:scheme=\"com.fctopup.app\" />\n      </intent-filter>\n"; open(p,"w",encoding="utf-8").write(s.replace("</activity>",flt+"    </activity>",1)) if "android:scheme=\"com.fctopup.app\"" not in s and "</activity>" in s else None'
           npx cap sync android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Print APK SHA-1
+        run: |
+          if [ -f "android/app/build/outputs/apk/debug/app-debug.apk" ]; then
+            mkdir -p /tmp/apk_meta && rm -rf /tmp/apk_meta/*
+            unzip -q android/app/build/outputs/apk/debug/app-debug.apk "META-INF/*.RSA" "META-INF/*.DSA" "META-INF/*.EC" -d /tmp/apk_meta || true
+            for cert in /tmp/apk_meta/META-INF/*; do
+              [ -f "$cert" ] && keytool -printcert -file "$cert" | grep -i "SHA1:" || true
+            done
+          fi
+          if [ -f "$HOME/.android/debug.keystore" ]; then
+            keytool -list -v -keystore "$HOME/.android/debug.keystore" -alias androiddebugkey -storepass android -keypass android | grep -i "SHA1:" || true
+          fi
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
